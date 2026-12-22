@@ -23,4 +23,4 @@ jobs:
       issues: read
     # Digest pin per github-actions-best-practices §A: the checker runs
     # from job.workflow_sha, so a moved tag can't swap the rules.
-    uses: nolte/gh-plumbing/.github/workflows/reusable-pr-lint.yaml@6eeab5f407a63c182d82290dbf78faca18b2af3b # v2.0.1
+    uses: nolte/gh-plumbing/.github/workflows/reusable-pr-lint.yaml@a4655795b1c9927947db97467d30d9e7c5868384 # v2.4.0
