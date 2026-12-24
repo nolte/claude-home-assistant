@@ -1,5 +1,5 @@
 {
   extends: [
-    'github>nolte/gh-plumbing//renovate-configs/common#v1.1.15',
+    'github>nolte/gh-plumbing//renovate-configs/common#v1.1.26',
   ],
 }
