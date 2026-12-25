@@ -95,6 +95,8 @@ Der Prüfer untersucht jede erzeugte Datei gegen die Modell-Spec und schreibt ei
 
 Du erhältst pro Modell: die Beschreibung, das `.glb`, den Prüfbericht, die Planzeichnungen und ein Konfigurations-Snippet für die Card.
 
+Wenn Du das Modell mit eigenen Augen sehen willst, bevor es in die Nähe von Home Assistant kommt, lies [Das Modell selbst testen und ansehen](#das-modell-selbst-testen-und-ansehen).
+
 ### 5. Die Dateien in Home Assistant bringen
 
 Kopiere die `.glb`-Dateien in den Ordner `www` Deiner Home-Assistant-Konfiguration. Sie sind dann unter `/local/…` erreichbar.
@@ -127,6 +129,55 @@ Wie viel noch zu tun bleibt, hängt davon ab, was Du dem Interview gegeben hast:
 - **Ohne Kennungen** ordnest Du sie im Editor der Card zu.
 
 In beiden Fällen platzierst Du alles Weitere im Editor: Entität wählen, die Stelle in der 3D-Ansicht anklicken, die Darstellung wählen — ein Marker, ein Label mit Wert, ein Licht, das leuchtet, oder ein Teil des Modells, das sich bewegt. Platzierungen liegen in der Konfiguration der Card, wie jede andere Card-Einstellung.
+
+## Das Modell selbst testen und ansehen
+
+Ein `.glb` ist eine normale glTF-2.0-Datei. Du brauchst weder Home Assistant noch die Card, um es zu öffnen — jedes glTF-Werkzeug kann das. Damit bekommst Du neben dem Prüfbericht einen zweiten, unabhängigen Blick auf das, was der Generator erzeugt hat.
+
+### Open-Source-Werkzeuge
+
+| Werkzeug | Art | Lizenz | Gut für |
+| --- | --- | --- | --- |
+| [Khronos glTF Validator](https://github.khronos.org/glTF-Validator) | Webseite, Drag-and-drop | Apache-2.0 | Die Referenzprüfung: Ist das eine gültige glTF-Datei? Laut README arbeitet die Seite vollständig im Browser, ohne Verarbeitung auf einem Server |
+| [glTF Viewer](https://gltf-viewer.donmccurdy.com/) | Webseite, Drag-and-drop | MIT | Ein schneller Blick. Er rendert mit three.js — demselben Loader, den die Card nutzt —, also ist das, was Du hier siehst, nah an dem, was die Card bekommt |
+| [three.js editor](https://threejs.org/editor/) | Webseite, File → Import | MIT | Den Teilebaum mit jedem Node-Namen und die Metadaten jedes Teils im Feld „User data" |
+| [Khronos glTF Sample Viewer](https://github.khronos.org/glTF-Sample-Viewer-Release/) | Webseite, Drag-and-drop | Apache-2.0 | Ein zweiter Renderer, um auszuschließen, dass etwas nur in three.js richtig aussieht |
+| [Blender](https://www.blender.org/) | Desktop-Anwendung | GNU GPL | Abstände messen, Türen um ihr Band bewegen, Metadaten als Custom Properties ansehen |
+| [F3D](https://f3d.app) | Desktop-Anwendung | BSD-3-Clause | Ein schneller lokaler Viewer, wenn Du nur schauen willst |
+| [glTF Transform CLI](https://gltf-transform.dev/cli) | Kommandozeile (Node.js) | MIT | Zahlen: `inspect` listet Szenen, Meshes, Materialien und Größen; `validate` führt den Khronos-Validator aus |
+
+!!! note "Modelle mit Kennungen: lieber ein lokales Werkzeug"
+    Für ein Modell, das Entitäts-, Bereichs- oder Etagen-Kennungen trägt, nimm Blender, F3D oder die Kommandozeile. Von den Webseiten oben sagt nur das README des Khronos-Validators, dass nichts den Browser verlässt; für die anderen wurde das für diese Seite nicht geprüft.
+
+### Was Du testen solltest
+
+Geh die Punkte der Reihe nach durch. Die ersten drei dauern eine Minute und fangen die meisten Probleme ab.
+
+1. **Lädt es?** Zieh die Datei in den glTF Viewer. Du solltest Deine Räume schräg von oben sehen, richtig herum, ohne dass etwas fehlt oder weit abseits vom Rest liegt.
+2. **Ist es gültig?** Zieh es in den Khronos glTF Validator oder prüfe lokal:
+
+    ```bash
+    npx @gltf-transform/cli validate apartment.dwelling.glb
+    ```
+
+    Das Ergebnis sollte keine Fehler zeigen. Der Prüfbericht des Generators sagt dasselbe, wenn der Validator bei seinem Lauf verfügbar war; steht dort „nicht ausgeführt", mach diesen Schritt selbst.
+3. **Sind die Teile benannt?** Importiere die Datei im three.js editor und öffne den Outliner. Ganz oben solltest Du `home` finden, darunter ein `floor_…` pro Stockwerk und unter jeder Etage ihre `room_…`- und `wall_…`-Nodes, mit `door_…` und `window_…` unter ihren Wänden. Jeder Name kommt aus einem Schlüssel Deiner Beschreibung — fehlt hier ein Raum, fehlt er in der Beschreibung.
+4. **Sind die Metadaten da?** Wähle im three.js editor ein Teil aus und schau in „User data", oder wähle es in Blender aus und öffne die Custom Properties. Eine Etage zeigt `level` und `height`, eine Tür ihr `motion`, eine Pflanze `form`, `height` und `spread`. Hast Du Kennungen angegeben, stehen sie ebenfalls hier.
+5. **Stimmen die Maße?** Miss in Blender einen Raum, den Du kennst. Das Modell ist in Metern, und die Innenflächen eines Raums sind die Maße, die Du im Interview genannt hast.
+6. **Drehen Türen und Fenster dort, wo sie sollen?** Wähle in Blender oder im three.js editor eine Tür aus und drehe sie um ihre senkrechte Achse. Sie muss um ihre Bandkante schwingen und in den Raum, den Du genannt hast, ohne durch die Wand zu gehen.
+7. **Ist es klein genug?** Lass die Kommandozeile zählen:
+
+    ```bash
+    npx @gltf-transform/cli inspect apartment.dwelling.glb
+    ```
+
+    In der Tabelle `MESHES` ist die Spalte `glPrimitives` die Dreieckszahl pro Mesh. Vergleiche Dreiecke, Materialien und Dateigröße mit dem Budget der Modell-Spec — zum Zeitpunkt des Schreibens 150 000 Dreiecke, 50 Materialien und 25 MB, alle vorläufig. Der Prüfbericht führt dieselben Größen auf.
+
+### Was diese Werkzeuge nicht zeigen können
+
+Keines davon kennt Home Assistant. Du siehst Geometrie, Namen und Metadaten — keinen Live-Zustand, keine platzierten Entitäten, keine abgesenkten Wände und keinen Etagen-Umschalter. Ein Modell, das alle Tests oben besteht, ist eine korrekte Datei; ob sich das Dashboard richtig anfühlt, entscheidet sich in der Card.
+
+Schlägt ein Test fehl, repariere nicht das `.glb`. Korrigiere die Beschreibung — oder setze das Interview fort — und erzeuge neu.
 
 ## Was das Dashboard im Betrieb tut
 
