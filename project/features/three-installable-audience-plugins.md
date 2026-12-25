@@ -59,6 +59,10 @@ consistency_check:
     - kind: drift
       target: project/features/three-installable-audience-plugins.md
       resolution: proceed
+    # requirements revisit 2026-12-25 (no reviewer run)
+    - kind: drift
+      target: project/requirements/three-plugin-split.md
+      resolution: proceed
 ---
 
 ## Description
@@ -214,6 +218,12 @@ step. acceptance-6 is now measured directly after the move and leaves `ha-soluti
 references out; F-4 acceptance-2 took over the check that nothing names a removed or
 merged skill. The wording changes made in response to this closing pass were not checked again. Two thin spots in the notes above were filled in the same pass (the
 four-way `--plugin-dir` comparison and the rationale for the F-5 overlap).
+
+**Drift: requirement R2, closed (proceed).** Established: R2 was amended on 2026-12-25
+through a `requirements-elicit` revisit with teach-back. It now names an assignment table
+kept in the repository, excepts `ha-solution`, and leaves removals and merges of router
+skills to R3, which is what acceptance-2 and acceptance-3 assume. No reviewer ran on this
+note.
 
 ## Risks
 

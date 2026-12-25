@@ -34,7 +34,7 @@ probability. A requirement is `confirmed` only after an explicit teach-back.
 
 | Dimension | Applicable | `c_d` | Uncertainty source | Evidence event |
 | --- | --- | --- | --- | --- |
-| `functional` | yes | 0.85 | specification (fold-in shape was undecided) | answer (router-invariant decision) + teach-back 2026-07-23; `k = 2` divergence check (merge vs. sub-orchestrators) drove the question |
+| `functional` | yes | 0.85 | specification (fold-in shape was undecided) | answer (router-invariant decision) + teach-back 2026-07-23; `k = 2` divergence check (merge vs. sub-orchestrators) drove the question; revisit 2026-12-25: R2 and the dispatch sentence of R3 reworded after the feature consistency check + teach-back of each |
 | `non_functional` | yes | 0.8 | specification (versioning undecided) | answer (lockstep versioning) + teach-back 2026-07-23 |
 | `constraints` | yes | 0.85 | specification (base-package distribution undecided) | answer (spec-only `inherits:`) + teach-back 2026-07-23, superseded for R5 by the revisit of 2026-12-25: answer (symbolic link per plugin) after the R9 documentation check + teach-back of the amended wording; `k = 2` check (link vs. generated copy vs. fourth marketplace entry) drove the question |
 | `domain_objects` | yes | 0.85 | interpretation | issue #90 target table + naming answer (`ha-esphome` / `ha-automation` / `ha-dev`) + teach-back |
@@ -49,17 +49,30 @@ probability. A requirement is `confirmed` only after an explicit teach-back.
   marketplace entries in `.claude-plugin/marketplace.json` — `ha-esphome`, `ha-automation`,
   `ha-dev` — each backed by its own `plugin.json`.
   - _dimension_: `domain_objects` · _status_: `confirmed` · _source_: naming answer "ha-esphome / ha-automation / ha-dev" + teach-back
-- **R2** — WHEN the restructure lands, every existing skill and agent SHALL be shipped by
-  exactly one of the three plugins per the assignment table in issue #90; no skill or agent
-  is dropped or duplicated.
-  - _dimension_: `functional` · _status_: `confirmed` · _source_: operator scope confirmation of issue #90 target structure
+- **R2** — WHEN the restructure lands, every existing skill and agent, except
+  `ha-solution`, SHALL be shipped by exactly one of the three plugins per an assignment
+  table kept in the repository; the table in issue #90 is that table's starting point, not
+  its authority. The restructure itself drops or duplicates no other skill or agent; the
+  removal of `ha-solution` and any merge of the family solution skills are governed by R3.
+  - _dimension_: `functional` · _status_: `confirmed` · _source_: revisit 2026-12-25 + teach-back "Ja, so eintragen"
+  - _amended_: 2026-12-25. The wording confirmed on 2026-07-23 bound the assignment to the
+    table in issue #90, which predates the ESPHome skills and reviewer agents added later
+    and places no deprecation stub, and its "no skill or agent is dropped" contradicted
+    R3's removal of `ha-solution`.
 - **R3** — Each plugin SHALL advertise exactly one router as its entry point; `ha-solution`
   SHALL be removed; the four family solution skills (`ha-automation-solution`,
   `ha-pixoo-solution`, `ha-integration-solution`, `ha-lovelace-solution`) SHALL no longer be
-  advertised entry points; a plugin router SHALL dispatch only within its own plugin (no
-  cross-plugin routing or fallback). The internal fold-in shape (merge vs. internal
+  advertised entry points; a plugin router SHALL NOT dispatch a skill or agent shipped by
+  one of the other two Home Assistant plugins (no routing or fallback between the three);
+  WHEN a request belongs to another of them, the router SHALL name that plugin and stop.
+  Dispatching shared portfolio skills from `nolte-shared`, such as `requirements-elicit`,
+  remains allowed. The internal fold-in shape (merge vs. internal
   sub-orchestrators) remains an implementation-time decision per plugin.
-  - _dimension_: `functional` · _status_: `confirmed` · _source_: "Invariante fixieren, Form offen" + teach-back
+  - _dimension_: `functional` · _status_: `confirmed` · _source_: "Invariante fixieren, Form offen" + teach-back; dispatch sentence: revisit 2026-12-25 + teach-back "Ja, so eintragen"
+  - _amended_: 2026-12-25. The dispatch sentence confirmed on 2026-07-23 read "SHALL
+    dispatch only within its own plugin (no cross-plugin routing or fallback)", which read
+    literally also forbade the dispatch of `requirements-elicit` that the solution design
+    specs require.
 - **R4** — The three plugins SHALL be versioned in lockstep: one release tag, one release
   draft, and an identical version string in all three `plugin.json` files.
   - _dimension_: `non_functional` · _status_: `confirmed` · _source_: "Gemeinsame Version, Lockstep" + teach-back

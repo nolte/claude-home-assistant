@@ -53,6 +53,10 @@ consistency_check:
     - kind: drift
       target: claude-shared spec/project/feature/en.md
       resolution: proceed
+    # requirements revisit 2026-12-25 (no reviewer run)
+    - kind: drift
+      target: project/requirements/three-plugin-split.md
+      resolution: proceed
 ---
 
 ## Description
@@ -173,6 +177,12 @@ requirement disagree on shared portfolio skills.
 and acceptance-8 joins two checks (no stale activation rule; a design spec per router).
 Both were kept as they are: the two halves are read off the same spec files in one pass,
 and splitting would raise the count to nine.
+
+**Drift: requirement R3, closed (proceed).** Established: the dispatch sentence of R3 was
+amended on 2026-12-25 through a `requirements-elicit` revisit with teach-back. It now
+forbids dispatch into the other two Home Assistant plugins, requires the router to name
+the owning plugin and stop, and allows shared portfolio skills from `nolte-shared`,
+matching acceptance-4 and acceptance-5. No reviewer ran on this note.
 
 ## Risks
 
