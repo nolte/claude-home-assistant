@@ -28,6 +28,7 @@ Quality scale marker: custom cards are **not part of the HA quality scale**; the
 - Translations of editor labels — a separate axis, addressed in `ha/translations`
 - Data fetching in the editor (`hass` states, service calls) beyond the editor lifecycle properties — addressed in `ha/frontend-data-api`
 - `tap_action`, `more-info`, or other card interaction patterns — not part of the graphical editor surface
+- The 3D home view card — `ha/lovelace-3d-home-view` §A declares a deviation from the integration-domain prefix of the editor element name, for that card only; the rules here stay unchanged for every other card
 
 ## Requirements
 

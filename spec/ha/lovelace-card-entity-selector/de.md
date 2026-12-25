@@ -26,6 +26,7 @@ Quality-Scale-Marker: **Bronze** (Custom-Card-Editoren stehen außerhalb der HA-
 - Allgemeiner Card-Lifecycle (`setConfig`, `set hass`, Grid-Optionen) — geregelt in `ha/lovelace-card-patterns`
 - Definition der Entities selbst inkl. `device_class`-Vergabe — geregelt in `ha/entity-architecture`
 - `target`-, `area`-, `device`- und `label`-Selektoren — eigene Achse, hier nur als Ausblick (Offene Fragen)
+- Die 3D-Wohnungsansicht — `ha/lovelace-3d-home-view` §A deklariert eine Abweichung für die Regel, dass jeder Entity-Selector mindestens nach der eigenen Integration filtert, nur für jene Card; die Regeln hier bleiben für jede andere Card unverändert
 
 ## Anforderungen
 
