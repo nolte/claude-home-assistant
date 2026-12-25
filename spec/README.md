@@ -60,6 +60,10 @@ Quelle der Wahrheit hinter den Skills und Agents dieses Plugins. Specs sind zwei
 | [`ha/lovelace-panel-config-view`](ha/lovelace-panel-config-view/en.md) | HA Integration: Custom Panel Configuration and Options View | HA-Integration: Custom-Panel Konfigurations- und Options-Ansicht | draft | unversioned |
 | [`ha/lovelace-layout-antipatterns`](ha/lovelace-layout-antipatterns/en.md) | HA Dashboard: Layout and Card-Arrangement Antipatterns | HA-Dashboard: Layout- und Card-Anordnungs-Antipatterns | draft | unversioned |
 | [`ha/card-panel-sizing`](ha/card-panel-sizing/en.md) | HA Dashboard: Card and Panel Sizing | HA-Dashboard: Card- und Panel-Sizing | draft | unversioned |
+| [`ha/lovelace-3d-home-view`](ha/lovelace-3d-home-view/en.md) | HA Dashboard: 3D Home View (Dollhouse Floor Plan as a Dashboard) | HA-Dashboard: 3D-Wohnungsansicht (Puppenhaus-Grundriss als Dashboard) | draft | unversioned |
+| [`ha/lovelace-3d-home-model`](ha/lovelace-3d-home-model/en.md) | HA Dashboard: 3D Home Model (Structure of the glTF Asset) | HA-Dashboard: 3D-Wohnungsmodell (Aufbau des glTF-Assets) | draft | unversioned |
+| [`ha/lovelace-3d-home-model-generation`](ha/lovelace-3d-home-model-generation/en.md) | HA Dashboard: 3D Home Model Generation (Interview, Generator, Checker) | HA-Dashboard: Erzeugung des 3D-Wohnungsmodells (Interview, Generator, Prüfer) | draft | unversioned |
+| [`ha/lovelace-3d-home-description`](ha/lovelace-3d-home-description/en.md) | HA Dashboard: 3D Home Description (Source Format for Model Generation) | HA-Dashboard: 3D-Wohnungsbeschreibung (Quellformat für die Modellerzeugung) | draft | unversioned |
 | [`ha/frontend-data-api`](ha/frontend-data-api/en.md) | HA Integration: Frontend Data API (`hass` object) | HA-Integration: Frontend-Data-API (`hass`-Objekt) | draft | unversioned |
 | [`ha/frontend-websocket-commands`](ha/frontend-websocket-commands/en.md) | HA Integration: Frontend WebSocket Commands | HA-Integration: Frontend-WebSocket-Commands | draft | unversioned |
 | [`ha/security-hardening`](ha/security-hardening/en.md) | HA Integration: Security Hardening | HA-Integration: Security-Hardening | draft | unversioned |

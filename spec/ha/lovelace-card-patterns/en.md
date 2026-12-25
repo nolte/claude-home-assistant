@@ -28,6 +28,7 @@ Quality scale marker: **Bronze** (custom cards are not part of the HA quality sc
 - Custom-card editor UIs (beyond `getConfigElement`) — only addressed here at minimum-bar level, not as a detailed pattern
 - HACS distribution for standalone cards (outside an integration) — different delivery axis
 - Frontend theming by the card itself — cards consume the HA theme, they do not define one
+- The 3D home view card — `ha/lovelace-3d-home-view` §A declares a deviation from the `HTMLElement`-without-Lit rule, integration auto-registration, and the integration-domain element prefix, for that card only; the rules here stay unchanged for every other card
 
 ## Requirements
 

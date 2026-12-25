@@ -76,6 +76,7 @@ Scale.
 - Ein Build-Stack, TypeScript oder eine Lit-Migration — separates Anliegen.
 - Runtime-Verifikation auf einer laufenden HA-Instanz — `ha-integration-deployer` /
   `ha-integration-verifier`.
+- Die 3D-Wohnungsansicht — `ha/lovelace-3d-home-view` §A deklariert eine Abweichung für `min_rows: rows` aus R3, nur für jene Card; die Regeln hier bleiben für jede andere Card unverändert
 
 ## Feld-Referenz (Source of Truth)
 
