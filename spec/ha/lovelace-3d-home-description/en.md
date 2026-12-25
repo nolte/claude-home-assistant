@@ -383,7 +383,7 @@ These criteria roll several requirements together; every requirement above stays
 - **Unproven format**: No real dwelling was described and no generator read a description. L-shaped rooms and angled walls follow from the rules; whether the wall derivation holds up where three or more rooms meet at different wall thicknesses was not worked through.
 - **Stability of derived wall keys**: A derived wall is named after a room's edge index. Inserting a corner into an outline renumbers the edges behind it and so renames their walls and breaks card placements that refer to them. Whether edges need keys of their own was not decided.
 - **JSON against readability**: JSON was chosen because every candidate runtime reads it without a dependency. It has no comments and is less pleasant to edit than YAML. Should the generator's runtime be settled and bring a YAML or TOML reader, the choice can be revisited; the data model would stay.
-- **Schema file**: §A requires the format to be expressible as a JSON Schema; the schema has not been written.
+- **Schema file**: §A requires the format to be expressible as a JSON Schema. `scripts/home3d/description.schema.json` covers keys, types, enumerations, and required fields; the geometric and referential rules of §C–§K are checked by the validator in the same package, not by the schema.
 - **Geometry outside this version**: Curved walls, sloped ceilings, terrain relief, split levels, winding stairs. Which of them real users need first is unknown.
 - **Default dimensions**: The values of §J are plausible, not researched.
 - **Units for other regions**: The format is metric. Whether the interview converts from feet and inches or the format should carry a unit was not considered.

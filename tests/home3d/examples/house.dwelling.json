@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "kind": "dwelling",
+  "name": "Example house",
+  "origin": "outer north-west corner, finished floor of the ground floor",
+  "north_offset_deg": 0,
+  "floors": [
+    { "key": "ground", "name": "Ground floor", "level": 0, "elevation": 0 },
+    { "key": "upper", "name": "Upper floor", "level": 1, "elevation": 2.8, "height": 2.4 }
+  ],
+  "rooms": [
+    { "key": "living", "floor": "ground", "name": "Living room",
+      "outline": [[0.3, 0.3], [5.3, 0.3], [5.3, 4.3], [0.3, 4.3]] },
+    { "key": "kitchen", "floor": "ground", "name": "Kitchen",
+      "outline": [[5.42, 0.3], [8.4, 0.3], [8.4, 4.3], [5.42, 4.3]] },
+    { "key": "hall", "floor": "ground", "name": "Hall",
+      "outline": [[0.3, 4.42], [8.4, 4.42], [8.4, 6.4], [0.3, 6.4]] },
+    { "key": "bedroom", "floor": "upper", "name": "Bedroom",
+      "outline": [[0.3, 0.3], [8.4, 0.3], [8.4, 4.3], [0.3, 4.3]] },
+    { "key": "landing", "floor": "upper", "name": "Landing",
+      "outline": [[0.3, 4.42], [8.4, 4.42], [8.4, 6.4], [0.3, 6.4]] }
+  ],
+  "walls": [
+    { "key": "bedroom_partition", "floor": "upper", "from": [4.0, 0.3], "to": [4.0, 2.5],
+      "height": 1.2, "note": "half-height partition behind the bed" }
+  ],
+  "openings": [
+    { "key": "living_kitchen", "type": "door", "room": "living", "edge": 1, "offset": 1.7,
+      "opens_into": "kitchen" },
+    { "key": "living_hall", "type": "door", "room": "living", "edge": 2, "offset": 2.5,
+      "hinge": "right" },
+    { "key": "living_north", "type": "window", "room": "living", "edge": 0, "offset": 2.5,
+      "width": 1.6, "operation": "hinged", "opens_into": "living", "cover": {} },
+    { "key": "kitchen_east", "type": "window", "room": "kitchen", "edge": 1, "offset": 2.0,
+      "operation": "sliding" },
+    { "key": "kitchen_hall", "type": "passage", "room": "kitchen", "edge": 2, "offset": 1.5,
+      "width": 1.2, "height": 2.1 },
+    { "key": "front", "type": "door", "room": "hall", "edge": 2, "offset": 4.0, "width": 1.0 },
+    { "key": "bedroom_landing", "type": "door", "room": "landing", "edge": 0, "offset": 2.0,
+      "opens_into": "bedroom" }
+  ],
+  "stairs": [
+    { "key": "main", "from": "ground", "to": "upper", "at": [7.9, 5.4], "size": [0.9, 3.0],
+      "rotation_deg": 90 }
+  ],
+  "furniture": [
+    { "key": "sofa", "room": "living", "type": "sofa", "at": [1.0, 2.3], "size": [2.0, 0.8, 0.9],
+      "rotation_deg": 90 },
+    { "key": "dining", "room": "kitchen", "type": "table", "at": [7.0, 2.0], "size": [1.4, 0.75, 0.8] },
+    { "key": "bed", "room": "bedroom", "type": "bedstead", "at": [2.0, 1.4], "size": [1.8, 0.9, 2.0] }
+  ],
+  "beds": [
+    { "key": "windowsill", "room": "living", "bed_type": "planter", "at": [2.5, 0.45],
+      "size": [1.2, 0.2, 0.25], "base": 0.9 },
+    { "key": "monstera_pot", "room": "living", "bed_type": "pot", "at": [4.7, 3.7],
+      "size": [0.4, 0.35, 0.4] }
+  ],
+  "plants": [
+    { "key": "monstera", "bed": "monstera_pot", "form": "foliage", "height": 1.1, "spread": 0.8,
+      "at": [0, 0] },
+    { "key": "basil", "bed": "windowsill", "form": "crop", "height": 0.25, "spread": 0.2,
+      "at": [0, 0], "count": 3, "spacing": 0.3 },
+    { "key": "ficus", "room": "hall", "form": "tree", "height": 1.8, "spread": 0.9, "at": [1.0, 5.8] }
+  ],
+  "anchors": [
+    { "key": "living_ceiling", "parent": { "collection": "rooms", "key": "living" },
+      "at": [2.8, 2.45, 2.3], "suggest": "light" },
+    { "key": "front_sensor", "parent": { "collection": "openings", "key": "front" },
+      "at": [0.5, 1.9, 0], "suggest": "binary_sensor" }
+  ],
+  "assumed": {
+    "floors.ground.height": "default",
+    "openings.living_kitchen.width": "default",
+    "plants.monstera.height": "estimate"
+  },
+  "progress": {
+    "language": "en",
+    "steps": { "scope": "confirmed", "reference": "confirmed", "floors": "confirmed",
+               "rooms": "confirmed", "heights": "confirmed", "openings": "confirmed" },
+    "plans_confirmed": ["ground", "upper"]
+  }
+}

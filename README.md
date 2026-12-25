@@ -27,6 +27,7 @@ What the plugin helps you accomplish, each with its front-door skill:
 - **Author automations & blueprints (YAML)** — `ha-automation-solution`: automations, scripts, helpers, derived/statistical sensors, device automations, and shareable blueprints.
 - **Build ESPHome devices & fleets (YAML)** — `ha-esphome-solution`: the repository layout and its shared packages, device configs, Home-Assistant-driven values and commands, display content, voice satellites, and fleet-wide CI validation.
 - **Drive a Divoom Pixoo display** — `ha-pixoo-solution`: information pages, detailed 64×64 pixel art (shading & contours), and animations, from a described requirement.
+- **Turn your home or garden into a 3D model** — `ha-home-solution`: an interview writes a description, a generator builds a `.glb` from it, and a checker verifies it. The dashboard card that would display the model is specified but not built yet.
 - **Run & test on a dev HA** — agents `ha-dev-instance-provisioner`, `ha-integration-deployer`, `ha-integration-verifier` (local Kubernetes / Kind), plus `ha-test-harness-augment` for pytest coverage.
 - **Review & harden before release** — `ha-quality-scale-audit`, `ha-security-audit`, and the bundled `ha-integration-reviewer` agent; for ESPHome the read-only `ha-esphome-config-reviewer` and `ha-esphome-fleet-reviewer` agents, deliberately independent of the skills that author the configs.
 
@@ -48,7 +49,7 @@ Use `/reload-plugins` inside the session to pick up changes without restarting. 
 
 ```bash
 task lint     # pre-commit checks
-task test     # placeholder until runtime tests exist
+task test     # unit tests for scripts/home3d
 task docs     # build the MkDocs site
 ```
 

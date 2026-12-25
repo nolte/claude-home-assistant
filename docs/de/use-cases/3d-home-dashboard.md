@@ -2,8 +2,8 @@
 
 Diese Seite beschreibt den ganzen Weg von „ich habe eine Wohnung und einen Garten" bis zu einem Home-Assistant-Dashboard, das beides als 3D-Modell zeigt — mit Lichtern, Türen, Rollläden, Sensoren und Pflanzen im Live-Zustand.
 
-!!! warning "Spezifiziert, noch nicht gebaut"
-    Dieser Prozess existiert als vier Spec-Entwürfe. Das Plugin liefert dafür noch **keinen** Skill, kein Skript und keine Card: Es gibt keinen Interview-Skill, keinen Generator, keinen Prüfer und keine Card `home-3d-view`. Die Seite beschreibt, wie die Teile zusammenspielen sollen, sobald sie existieren, und was zuerst gebaut werden muss. Zahlen und Dateiformate können sich noch ändern.
+!!! warning "Der Weg zum Modell ist gebaut, die Card nicht"
+    Die Schritte 1 bis 4 funktionieren heute: Die Skills `ha-home-describe`, `ha-home-model-generate` und `ha-home-model-check` — oder `ha-home-solution` als einziger Einstieg — bringen Dich vom Interview zu einem geprüften `.glb`. Die Card `home-3d-view` existiert noch **nicht**, die Schritte 5 bis 7 beschreiben also, was spezifiziert ist, nicht was Du tun kannst: Bis die Card gebaut ist, kannst Du das Modell in den Viewern unter [Das Modell selbst testen und ansehen](#das-modell-selbst-testen-und-ansehen) öffnen, aber nicht als Live-Dashboard. Die Specs sind Entwürfe; Zahlen und Dateiformate können sich noch ändern.
 
 ## Was Du am Ende hast
 
@@ -38,14 +38,23 @@ Vier Dinge tragen den Prozess. Jedes hat seine eigene Spec:
 | Modell | Die `.glb`-Datei mit benannten, selbstbeschreibenden Teilen | `ha/lovelace-3d-home-model` |
 | Card | Die Lovelace-Card, die das Modell rendert und an Entitäten bindet | `ha/lovelace-3d-home-view` |
 
-## Was zuerst gebaut werden muss
+## Was es gibt und was fehlt
 
-Bevor ein Nutzer diesen Weg gehen kann, braucht das Plugin vier Teile. Die ersten drei hängen nicht von der Card ab und lassen sich für sich bauen und testen.
+Der Weg braucht vier Teile. Drei existieren; das vierte ist das größte.
 
-1. **Beschreibungs-Schema** — das JSON Schema für das Beschreibungsformat, damit jede Beschreibung vor der Erzeugung validiert werden kann.
-2. **Generator und Prüfer** — zwei Skripte, die mit dem Skill ausgeliefert werden. Der Generator liest eine Beschreibung und schreibt ein `.glb`; der Prüfer liest ein `.glb` und berichtet Regel für Regel, ob es die Modell-Spec erfüllt. Ein Versuch hat gezeigt, dass sich ein `.glb` allein mit der Python-Standardbibliothek schreiben lässt und den Khronos-Validator besteht; dieser Versuch umfasste einen einzelnen Quader, keine Wohnung.
-3. **Interview-Skill** — der Skill, der das Gespräch führt, die Beschreibung schreibt, die Pläne zeichnet und die beiden Skripte aufruft.
-4. **Die Card** — `home-3d-view`, eine TypeScript-Card auf Basis von Lit und three.js mit eigenem Platzierungs-Editor. Das ist das größte Teil. Ohne sie existieren die Modelldateien, aber nichts zeigt sie an.
+1. **Beschreibungs-Schema und Validator** — existieren in `scripts/home3d/`. Jede Beschreibung wird validiert, bevor etwas gezeichnet oder erzeugt wird.
+2. **Generator, Prüfer und Planzeichnung** — existieren im selben Paket, allein auf der Python-Standardbibliothek geschrieben. Der Generator liest eine Beschreibung und schreibt ein `.glb`; der Prüfer liest ein beliebiges `.glb` und berichtet Regel für Regel, ob es die Modell-Spec erfüllt. Getestet sind sie an zwei ausgedachten Beispielen — einem Haus mit zwei Etagen und einem Garten —, deren Modelle den Khronos-Validator bestehen; eine echte Wohnung ist noch nicht durchgelaufen.
+3. **Skills** — `ha-home-describe` führt das Interview, schreibt die Beschreibung und zeichnet die Pläne; `ha-home-model-generate` und `ha-home-model-check` rufen die Skripte auf; `ha-home-solution` ist der Einstieg, der den passenden auswählt.
+4. **Die Card** — `home-3d-view`, eine TypeScript-Card auf Basis von Lit und three.js mit eigenem Platzierungs-Editor, ist **nicht gebaut**. Ohne sie existieren die Modelldateien, aber kein Dashboard zeigt sie an.
+
+Du kannst die Skripte auch ohne die Skills ausführen:
+
+```bash
+python3 scripts/home3d validate my-home.dwelling.json   # Beschreibung prüfen
+python3 scripts/home3d plan my-home.dwelling.json       # eine Planzeichnung (SVG) je Etage
+python3 scripts/home3d generate my-home.dwelling.json   # schreibt my-home.dwelling.glb
+python3 scripts/home3d check my-home.dwelling.glb       # Bericht Regel für Regel
+```
 
 ## Schritt für Schritt
 

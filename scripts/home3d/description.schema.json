@@ -1,0 +1,850 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/nolte/claude-home-assistant/scripts/home3d/description.schema.json",
+  "title": "3D home description",
+  "description": "Source format for model generation; see spec/ha/lovelace-3d-home-description. Rules beyond this schema are listed in that spec, section K.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "kind": {
+      "enum": [
+        "dwelling",
+        "garden"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "origin": {
+      "type": "string"
+    },
+    "north_offset_deg": {
+      "type": "number",
+      "multipleOf": 0.001
+    },
+    "defaults": {
+      "$ref": "#/$defs/defaults"
+    },
+    "floors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/floors"
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rooms"
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/walls"
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/openings"
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stairs"
+      }
+    },
+    "furniture": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/furniture"
+      }
+    },
+    "beds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/beds"
+      }
+    },
+    "plants": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/plants"
+      }
+    },
+    "anchors": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/anchors"
+      }
+    },
+    "dwelling": {
+      "$ref": "#/$defs/dwelling"
+    },
+    "assumed": {
+      "$ref": "#/$defs/assumed"
+    },
+    "progress": {
+      "$ref": "#/$defs/progress"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema_version",
+    "kind",
+    "name",
+    "origin",
+    "floors",
+    "rooms",
+    "assumed"
+  ],
+  "$defs": {
+    "floors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "level": {
+          "type": "integer"
+        },
+        "elevation": {
+          "type": "number",
+          "multipleOf": 0.001
+        },
+        "height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "floor_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "level",
+        "elevation"
+      ]
+    },
+    "rooms": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "name": {
+          "type": "string"
+        },
+        "floor": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "multipleOf": 0.001
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 3
+        },
+        "height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "surface": {
+          "enum": [
+            "floor",
+            "lawn",
+            "soil",
+            "mulch",
+            "paving",
+            "gravel",
+            "deck",
+            "water"
+          ]
+        },
+        "ceiling": {
+          "type": "boolean"
+        },
+        "elevation": {
+          "type": "number",
+          "multipleOf": 0.001
+        },
+        "area_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "name",
+        "floor",
+        "outline"
+      ]
+    },
+    "walls": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "floor": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "from": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "to": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "thickness": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "look": {
+          "enum": [
+            "wall",
+            "fence",
+            "hedge"
+          ]
+        },
+        "exterior": {
+          "type": "boolean"
+        },
+        "replaces": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "floor",
+        "from",
+        "to"
+      ]
+    },
+    "openings": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "type": {
+          "enum": [
+            "door",
+            "window",
+            "gate",
+            "passage"
+          ]
+        },
+        "room": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "edge": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "wall": {
+          "type": "string"
+        },
+        "offset": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "minimum": 0
+        },
+        "width": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "sill": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "minimum": 0
+        },
+        "operation": {
+          "enum": [
+            "hinged",
+            "sliding",
+            "fixed"
+          ]
+        },
+        "opens_into": {
+          "type": "string"
+        },
+        "hinge": {
+          "enum": [
+            "left",
+            "right"
+          ]
+        },
+        "cover": {
+          "$ref": "#/$defs/cover"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "type",
+        "offset"
+      ]
+    },
+    "stairs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "rotation_deg": {
+          "type": "number",
+          "multipleOf": 0.001
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "from",
+        "to",
+        "at",
+        "size"
+      ]
+    },
+    "furniture": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "room": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "type": {
+          "enum": [
+            "sofa",
+            "table",
+            "chair",
+            "bedstead",
+            "wardrobe",
+            "shelf",
+            "counter",
+            "appliance",
+            "desk",
+            "bathtub",
+            "shower",
+            "toilet",
+            "basin",
+            "shed",
+            "box"
+          ]
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation_deg": {
+          "type": "number",
+          "multipleOf": 0.001
+        },
+        "label": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "room",
+        "type",
+        "at",
+        "size"
+      ]
+    },
+    "beds": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "room": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "bed_type": {
+          "enum": [
+            "pot",
+            "planter",
+            "raised_bed",
+            "ground_bed",
+            "tent"
+          ]
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "base": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "minimum": 0
+        },
+        "rotation_deg": {
+          "type": "number",
+          "multipleOf": 0.001
+        },
+        "label": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "room",
+        "bed_type",
+        "at",
+        "size"
+      ]
+    },
+    "plants": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "room": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "bed": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "form": {
+          "enum": [
+            "foliage",
+            "grass",
+            "shrub",
+            "tree",
+            "conifer",
+            "climber",
+            "succulent",
+            "palm",
+            "crop"
+          ]
+        },
+        "height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "spread": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "spacing": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "rotation_deg": {
+          "type": "number",
+          "multipleOf": 0.001
+        },
+        "label": {
+          "type": "string"
+        },
+        "species": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "form",
+        "height",
+        "spread",
+        "at"
+      ]
+    },
+    "anchors": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "key": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*$"
+        },
+        "parent": {
+          "$ref": "#/$defs/parent"
+        },
+        "at": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "suggest": {
+          "type": "string"
+        },
+        "entity_id": {
+          "type": "string"
+        },
+        "note": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "key",
+        "parent",
+        "at"
+      ]
+    },
+    "cover": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "side": {
+          "enum": [
+            "inside",
+            "outside"
+          ]
+        },
+        "entity_id": {
+          "type": "string"
+        }
+      }
+    },
+    "parent": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "collection": {
+          "enum": [
+            "rooms",
+            "walls",
+            "openings",
+            "furniture",
+            "beds",
+            "plants"
+          ]
+        },
+        "key": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "collection",
+        "key"
+      ]
+    },
+    "dwelling": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "position": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "multipleOf": 0.001
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "rotation_deg": {
+          "type": "number",
+          "multipleOf": 0.001
+        },
+        "footprint": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "multipleOf": 0.001
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "minItems": 3
+        }
+      },
+      "required": [
+        "position",
+        "rotation_deg"
+      ]
+    },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "storey_height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "interior_wall": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "exterior_wall": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "max_wall_thickness": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "door_width": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "door_height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "window_width": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "window_height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "window_sill": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "gate_width": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "fence_height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "fence_thickness": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "hedge_height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "hedge_thickness": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "garden_wall_height": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        },
+        "garden_wall_thickness": {
+          "type": "number",
+          "multipleOf": 0.001,
+          "exclusiveMinimum": 0
+        }
+      }
+    },
+    "progress": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "language": {
+          "type": "string"
+        },
+        "steps": {
+          "type": "object",
+          "additionalProperties": {
+            "enum": [
+              "open",
+              "confirmed"
+            ]
+          }
+        },
+        "plans_confirmed": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assumed": {
+      "type": "object",
+      "additionalProperties": {
+        "enum": [
+          "default",
+          "estimate"
+        ]
+      }
+    }
+  }
+}

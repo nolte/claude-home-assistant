@@ -2,8 +2,8 @@
 
 This page describes the whole path from "I have a flat and a garden" to a Home Assistant dashboard that shows them as a 3D model with live lights, doors, blinds, sensors, and plants.
 
-!!! warning "Specified, not built yet"
-    This process exists as four draft specs. The plugin ships **no** skill, script, or card for it yet: there is no interview skill, no generator, no checker, and no `home-3d-view` card. The page describes how the pieces are meant to work together once they exist, and what has to be built first. Numbers and file formats can still change.
+!!! warning "The model path is built, the card is not"
+    Steps 1 to 4 work today: the skills `ha-home-describe`, `ha-home-model-generate`, and `ha-home-model-check` — or `ha-home-solution` as the single entry point — take you from an interview to a checked `.glb`. The `home-3d-view` card does **not** exist yet, so steps 5 to 7 describe what is specified, not what you can do: until the card is built you can open the model in the viewers listed under [Testing and opening the model yourself](#testing-and-opening-the-model-yourself), but not as a live dashboard. The specs are drafts; numbers and file formats can still change.
 
 ## What you end up with
 
@@ -38,14 +38,23 @@ Four things carry the process. Each has its own spec:
 | Model | The `.glb` file with named, self-describing parts | `ha/lovelace-3d-home-model` |
 | Card | The Lovelace card that renders the model and binds it to entities | `ha/lovelace-3d-home-view` |
 
-## What has to be built first
+## What exists and what is missing
 
-Before a user can walk this path, the plugin needs four pieces. The first three do not depend on the card and can be built and tested on their own.
+The path needs four pieces. Three exist; the fourth is the largest.
 
-1. **Description schema** — the JSON Schema for the description format, so every description can be validated before generation.
-2. **Generator and checker** — two scripts shipped with the skill. The generator reads one description and writes one `.glb`; the checker reads a `.glb` and reports rule by rule whether it meets the model spec. A trial showed that a `.glb` can be written with nothing but the Python standard library and passes the Khronos validator; that trial covered a single box, not a dwelling.
-3. **Interview skill** — the skill that leads the conversation, writes the description, draws the plans, and calls the two scripts.
-4. **The card** — `home-3d-view`, a TypeScript card built on Lit and three.js with its own placement editor. This is the largest piece. Without it the model files exist but nothing displays them.
+1. **Description schema and validator** — exist in `scripts/home3d/`. Every description is validated before anything is drawn or generated.
+2. **Generator, checker, and plan drawing** — exist in the same package, written on the Python standard library alone. The generator reads one description and writes one `.glb`; the checker reads any `.glb` and reports rule by rule whether it meets the model spec. They are tested against two made-up examples — a house with two floors and a garden — whose models pass the Khronos validator; no real dwelling has been run through them yet.
+3. **Skills** — `ha-home-describe` leads the interview, writes the description, and draws the plans; `ha-home-model-generate` and `ha-home-model-check` call the scripts; `ha-home-solution` is the entry point that picks the right one.
+4. **The card** — `home-3d-view`, a TypeScript card built on Lit and three.js with its own placement editor, is **not built**. Without it the model files exist but no dashboard displays them.
+
+You can also run the scripts without the skills:
+
+```bash
+python3 scripts/home3d validate my-home.dwelling.json   # check the description
+python3 scripts/home3d plan my-home.dwelling.json       # one plan drawing (SVG) per floor
+python3 scripts/home3d generate my-home.dwelling.json   # write my-home.dwelling.glb
+python3 scripts/home3d check my-home.dwelling.glb       # rule-by-rule report
+```
 
 ## Step by step
 
