@@ -60,7 +60,7 @@ Use this skill to add **one** discovery mechanism — DHCP, SSDP/uPnP, USB, Home
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` + `config_flow.py` must exist |
 | `mechanism` | yes | inferred from situation | `dhcp` / `ssdp` / `usb` / `homekit` / `mqtt` |
 | matcher values | no | asked when needed | per mechanism (see hard rule 4) |
@@ -84,7 +84,7 @@ State `domain`, the resolved `mechanism`, the matcher, the `unique_id` source, a
 ### 2) Generate
 
 | Mechanism | Manifest key | Step | Matcher fields |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | DHCP | `dhcp` | `async_step_dhcp` | `hostname` / `macaddress` / `registered_devices` |
 | SSDP/uPnP | `ssdp` | `async_step_ssdp` | `st` / `usn` / `server` / `manufacturer` / `deviceType` |
 | USB | `usb` | `async_step_usb` | `vid` / `pid` / `serial_number` / `description` |

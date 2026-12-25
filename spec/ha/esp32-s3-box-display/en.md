@@ -130,7 +130,7 @@ Verified 2026-08.
 - **SHOULD** compose screens from this zone grid, derived from the reference layout, instead of inventing coordinates per page `[ref-config]` `[policy]`:
 
 | Zone | Rectangle (x, y, w, h) | Purpose |
-|---|---|---|
+| --- | --- | --- |
 | Full-bleed background | `0, 0, 320, 240` | `fill()` or centred full-screen illustration |
 | Header box | `20, 20, 280, 30` | primary line (request / title), text inset at `30, 25` |
 | Centre widget | `80, 40, 160, 50` | modal value (timer, big number), text anchored at `120, 47` |

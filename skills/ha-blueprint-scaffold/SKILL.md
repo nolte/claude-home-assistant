@@ -58,7 +58,7 @@ Use this skill when the user wants to create one Home Assistant blueprint (autom
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `intent` | yes | — | What the blueprint should do, in prose |
 | `domain` | no | `automation` | One of `automation`, `script`, `template` |
 | `target_dir` | no | repo root | Where to write; an HA config tree triggers the `blueprints/<domain>/<author>/` path derivation |

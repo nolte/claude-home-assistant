@@ -85,7 +85,7 @@ You **don't**:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | Local repo root containing `custom_components/<domain>/` |
 | `domain` | no | — | Read from `manifest.json` if not provided |
 | `namespace` | no | `default` | Kubernetes namespace |
@@ -197,7 +197,7 @@ Return a structured report:
 ## Failure modes and reporting
 
 | Failure | Detection | Report classification |
-|---|---|---|
+| --- | --- | --- |
 | lint failure | non-zero exit from `task lint` / `ruff check` | FAIL — pre-flight |
 | pod not found | empty `jsonpath` output | FAIL — pre-flight |
 | copy failure | non-zero exit from `kubectl cp` | FAIL — copy |

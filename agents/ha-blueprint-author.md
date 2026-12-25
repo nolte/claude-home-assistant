@@ -64,7 +64,7 @@ You **don't**:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `intent` | yes | — | What the blueprint should do, in prose (the automation/script/template behavior) |
 | `domain` | no | `automation` | One of `automation`, `script`, `template` |
 | `target_dir` | no | repo root | Where to write the file; the agent appends `blueprints/<domain>/<author>/` when writing into an HA config tree |

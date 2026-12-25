@@ -71,7 +71,7 @@ Use this skill when the user wants a **complete, production-grade panel** built 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `need` | yes | — | the desired panel/page result, in prose |
 | `target_dir` | no | working dir | repo root; passed through to `ha-panel-add` and used to resolve `module_url` |
 | `domain` | no | asked when needed | existing integration domain (for `www/` placement and any WS command) |

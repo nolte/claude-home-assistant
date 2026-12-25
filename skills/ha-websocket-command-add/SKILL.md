@@ -58,7 +58,7 @@ Use this skill to add **one** custom WebSocket API command to an existing integr
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `data_need` | yes | — | the data the card/panel needs from the backend, in prose |
 | `type` | no | derived + confirmed | `"<domain>/<name>"` message type |

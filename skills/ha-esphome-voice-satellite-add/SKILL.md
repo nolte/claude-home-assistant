@@ -69,7 +69,7 @@ The user wants an ESPHome device to hear and speak — "mach die Box zum Assist-
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `device_file` | yes | — | the device YAML to turn into a satellite |
 | `generation` | yes | — | the board generation in hand; resolved empirically when uncertain |
 | `wake_word_placement` | no | on-device | `on-device`, `server-side`, or `runtime-selectable` |

@@ -61,7 +61,7 @@ Use this skill when the user describes a **result** that likely needs more than 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `requirement` | yes | — | The desired result, in prose |
 | `target_dir` / `target_file` | no | working dir | passed through to dispatched skills |
 | `known_sources` | no | asked when needed | existing `entity_id`s to use as sources |
@@ -73,7 +73,7 @@ Resolve the owning skill for each artifact **at runtime**, by matching the requi
 ## Decomposition heuristic (requirement → artifact type → skill)
 
 | The requirement needs… | Artifact | Owning skill |
-|---|---|---|
+| --- | --- | --- |
 | a measured/derived value (rate, smoothing, integral, aggregate, threshold, trend, consumption cycle, probability) | derived/statistical sensor | `ha-derived-sensor-author` |
 | a manually/automation-held state, mode switch, countdown, weekly plan | `input_*` / `counter` / `timer` / `schedule` | `ha-helper-scaffold` |
 | event→action logic | `automation` | `ha-automation-author` |

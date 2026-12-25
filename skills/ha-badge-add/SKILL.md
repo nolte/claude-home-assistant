@@ -64,7 +64,7 @@ Use this skill to add **one** custom badge — the small status widget at the he
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; an existing frontend module / `www/` directory must exist |
 | `display` | yes | — | the status display the badge expresses, in prose (incl. the consumed entity) |
 | `badge_type` | no | inferred + confirmed | the `customElements.define` tag name → `custom:<badge-type>` |

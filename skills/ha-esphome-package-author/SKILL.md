@@ -66,7 +66,7 @@ The user wants shared ESPHome configuration to become or stay one well-cut packa
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `operation` | yes | — | `cut` (new package from duplication), `parameterise`, `deviate` (`!extend` / `!remove`), `promote` (deviation → parameter), `remote` (pin / vendor) |
 | `package` | conditional | — | target file under `common/`; required for every operation but `cut` |
 | `consumers` | no | discovered | device files that include the package |

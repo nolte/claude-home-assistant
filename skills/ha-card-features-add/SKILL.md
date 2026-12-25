@@ -61,7 +61,7 @@ Use this skill to add **one** custom card feature — an interactive control row
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; an existing frontend module the feature is added into |
 | `control` | yes | — | the quick control the feature expresses, in prose |
 | `feature_type` | no | derived | the `customElements` type and `customCardFeatures` `type` |

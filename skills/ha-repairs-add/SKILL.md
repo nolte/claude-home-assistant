@@ -64,7 +64,7 @@ Use this skill to add **one** Repairs issue (fixable or informative) to an exist
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `situation` | yes | — | the problem the issue points at, in prose |
 | `issue_id` | no | derived (`snake_case`) | unique within the domain |
@@ -90,7 +90,7 @@ State `domain`, `issue_id`, fixable-vs-informative, `severity`, and every assume
 ### 2) Generate
 
 | Artifact | When | Content |
-|---|---|---|
+| --- | --- | --- |
 | `async_create_issue(...)` call site | always | mandatory fields + optional `breaks_in_ha_version`/`learn_more_url`/`data`/`is_persistent`, placed at the state-detection location |
 | `async_delete_issue(...)` path | always | clears the issue once the state is resolved |
 | `strings.json` `issues:` entry | always | `title` + `description`, placeholders resolved |

@@ -56,7 +56,7 @@ Use this skill to add **one** `ha-form`-based visual configuration editor to an 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; an existing card file under the declared card path |
 | `card` | yes | — | the existing card (file / class name) the editor is augmented onto |
 | `fields` / `selectors` | no | inferred + confirmed | the config fields and their `ha-form` selectors |
@@ -81,7 +81,7 @@ State the target card, the editor tag name, the field set and their selectors, a
 ### 2) Generate
 
 | Artifact | What |
-|---|---|
+| --- | --- |
 | editor element | `LitElement` with `setConfig(config)`, `hass` setter, `render()` over `<ha-form>` (`.hass`/`.data`/`.schema`/`.computeLabel`) + `_valueChanged` dispatching `config-changed` |
 | registration | `customElements.define("<domain>-<card>-editor", <EditorClass>)` |
 | card hook | `static getConfigElement()` returning the editor element |

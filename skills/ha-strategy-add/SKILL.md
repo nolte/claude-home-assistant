@@ -60,7 +60,7 @@ Use this skill to add **one** custom Lovelace strategy — a dashboard strategy 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; an existing frontend module (e.g. `custom_components/<domain>/manifest.json`) |
 | `intent` | yes | — | the generation intent (what dashboard/view to generate), in prose |
 | `kind` | no | inferred + confirmed | `dashboard` / `view` |
@@ -87,7 +87,7 @@ State `domain` (if any), the resolved `kind`, the `<id>`, which registry data ge
 ### 2) Generate
 
 | Kind | Element tag | `generate` returns | Community dialog |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | dashboard | `ll-strategy-dashboard-<id>` | `{ views: [...] }` | `window.customStrategies` push (`type` + `strategyType: "dashboard"`) |
 | view | `ll-strategy-view-<id>` | `{ cards: [...] }` (never `views`) | n/a |
 

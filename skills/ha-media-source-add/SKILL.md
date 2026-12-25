@@ -55,7 +55,7 @@ Use this skill to add a media source provider to an existing integration — a `
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `hierarchy` | yes | — | the media hierarchy and resolution, in prose |
 | `name` | no | domain string | human-readable source name |

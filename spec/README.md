@@ -9,7 +9,7 @@ Quelle der Wahrheit hinter den Skills und Agents dieses Plugins. Specs sind zwei
 ## Index
 
 | Slug | Titel (EN) | Titel (DE) | Status | Zuletzt aktualisiert |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | [`ha/integration-architecture`](ha/integration-architecture/en.md) | HA Integration: Architecture Foundation | HA-Integration: Architektur-Foundation | draft | unversioned |
 | [`ha/runtime-data-pattern`](ha/runtime-data-pattern/en.md) | HA Integration: `runtime_data` Pattern | HA-Integration: `runtime_data`-Pattern | draft | unversioned |
 | [`ha/coordinator-patterns`](ha/coordinator-patterns/en.md) | HA Integration: Coordinator Patterns | HA-Integration: Coordinator-Patterns | draft | unversioned |

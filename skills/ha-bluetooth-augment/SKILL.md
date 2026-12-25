@@ -61,7 +61,7 @@ Use this skill to add Bluetooth support — central BLE discovery plus advertise
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `device_behaviour` | yes | — | how the device advertises, and whether data is advertisement-only or needs an active connection |
 | matcher fields | no | asked when needed | `service_uuid` / `service_data_uuid` / `manufacturer_id` / `local_name` / `connectable` |
@@ -86,7 +86,7 @@ State `domain`, the matcher fields, the resolved `connectable` (default `False` 
 ### 2) Generate
 
 | Concern | Artifact | Key contract |
-|---|---|---|
+| --- | --- | --- |
 | discovery | `manifest.json` `bluetooth` list (+ `bluetooth_adapters` in `dependencies` on adapter use) | matcher dicts from the documented fields; `connectable` per device |
 | advertisements | `async_register_callback` + `@callback` | `BluetoothCallbackMatcher`, explicit `BluetoothScanningMode`, bound via `entry.async_on_unload` |
 | coordinator | passive/active processor or DataUpdate variant | `PassiveBluetoothDataUpdate`; `async_start()` after `async_forward_entry_setups` |

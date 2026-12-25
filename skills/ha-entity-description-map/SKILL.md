@@ -58,7 +58,7 @@ Use this skill when the user wants to add datapoints (sensors, binary sensors, b
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `platform` | yes | — | `sensor`, `binary_sensor`, `button`, `number`, `select`, `switch`, `calendar`, `todo` |
 | `datapoints` | yes | — | list of dicts with `key`, `translation_key`, `device_class?`, `state_class?`, `native_unit_of_measurement?`, `entity_category?`, `default_icon`, `state_icons?` |

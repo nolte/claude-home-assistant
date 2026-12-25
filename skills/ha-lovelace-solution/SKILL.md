@@ -64,7 +64,7 @@ Use this skill when the user describes a **frontend result** that likely needs m
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `requirement` | yes | — | The desired frontend result, in prose |
 | `target_dir` | no | working dir | repo root, passed through to dispatched skills |
 | `domain` | no | asked when needed | the existing integration's domain (for `www/` placement and the WS command) |
@@ -77,7 +77,7 @@ Resolve the owning skill for each artifact **at runtime**, by matching the requi
 ## Decomposition heuristic (requirement → artifact type → skill)
 
 | The requirement needs… | Artifact | Owning skill |
-|---|---|---|
+| --- | --- | --- |
 | a standalone custom card (the visible card element) | custom card (`www/<card>.js`) | `ha-lovelace-card-scaffold` (step 1 when a card is needed) |
 | a visual config editor for a card (`ha-form` via `getConfigElement`) | card editor element | `ha-card-editor-add` (depends on the card) |
 | a tile/card feature (interactive control row in the tile card and other host cards) | card-feature element | `ha-card-features-add` (depends on a frontend module) |

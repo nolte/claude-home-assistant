@@ -54,7 +54,7 @@ Use this skill when the user wants to add a new `DataUpdateCoordinator` to an ex
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root of the integration |
 | `role` | yes | — | lowercase ASCII slug (`alerts`, `tenants`, …) |
 | `default_interval` | yes | — | seconds |

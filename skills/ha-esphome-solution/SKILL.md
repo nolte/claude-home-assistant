@@ -74,7 +74,7 @@ The user describes an **ESPHome result** that likely needs more than one artifac
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `requirement` | yes | — | The desired ESPHome result, in prose |
 | `target_dir` | no | working dir | the ESPHome config repository, passed through to dispatched skills |
 | `board` | no | asked | the board or device family the result runs on |
@@ -88,7 +88,7 @@ Resolve the owning skill for each artifact **at runtime**, by matching the requi
 ## Decomposition heuristic (requirement → artifact → skill)
 
 | The requirement needs… | Artifact | Owning skill |
-|---|---|---|
+| --- | --- | --- |
 | a repository to hold devices, or shared configuration to live somewhere | config root, `common/` tree, base + board package | `ha-esphome-fleet-scaffold` (step 0 — only when the layout is missing) |
 | a shared concern cut, parameterised, or deviated from without forking | one package under `common/` | `ha-esphome-package-author` |
 | a new device to exist | one `<device-name>.yaml` | `ha-esphome-config-scaffold` |

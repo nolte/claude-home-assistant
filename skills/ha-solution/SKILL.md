@@ -68,7 +68,7 @@ Use this skill when the user describes a **Home Assistant result** and either th
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `requirement` | yes | — | The desired Home Assistant result, in prose |
 | `target_dir` | no | working dir | repo / HA config root, passed through to the domain solutions |
 | `known_identities` | no | asked when needed | an existing `domain`, `entity_id`s, or card tag to thread as sources |
@@ -80,7 +80,7 @@ Resolve the owning domain solution for each classified part **at runtime**, by m
 ## Domain classification heuristic (requirement part → domain → solution)
 
 | The requirement part is… | Domain | Owning solution |
-|---|---|---|
+| --- | --- | --- |
 | an own device/cloud/API protocol, config flow, coordinator, entities, services, or a WebSocket-command backend (Python custom integration) | integration / backend | `ha-integration-solution` |
 | a dashboard surface — custom cards, editors, features, badges, strategies, custom panels | Lovelace / frontend | `ha-lovelace-solution` |
 | a YAML automation / helper / template / blueprint (no own protocol, no config flow) | automation | `ha-automation-solution` |

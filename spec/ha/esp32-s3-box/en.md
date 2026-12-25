@@ -67,7 +67,7 @@ Verified 2026-08. The reference configs do **not** share one floor: the BOX-3 co
 - **MUST** take pin values from this table rather than from a generic "ESP32-S3" pinout. Each cell is `[bsp]` where that generation's own BSP header defines the pin (`bsp/esp-box-3`, `bsp/esp-box`, `bsp/esp-box-lite`), and additionally `[ref-config]` where that generation's reference config actually declares it. The two do not cover the same cells: **no reference config binds a touchscreen**, so the touch-interrupt and red-button rows are BSP-only and have no ESPHome-side confirmation; conversely the BOX-Lite `GPIO1` cell is `[ref-config]`-only, because that BSP header defines neither a mute status nor a GPIO for its ADC buttons:
 
 | Function | BOX-3 | BOX (original) | BOX-Lite |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | I²C SCL | `GPIO18` | `GPIO18` | `GPIO18` |
 | I²C SDA | `GPIO8` | `GPIO8` | `GPIO8` |
 | I²S BCLK (SCLK) | `GPIO17` | `GPIO17` | `GPIO17` |

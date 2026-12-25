@@ -63,7 +63,7 @@ The user asks to extend an existing ESPHome device — "add an SCD30 to box-02",
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `device_file` | yes | — | existing `<config_root>/<device>.yaml` |
 | `addition` | yes | — | platform block, bus/channel, component binding, or package adoption |
 | `bus` | conditional | — | required on multiplexed topologies |

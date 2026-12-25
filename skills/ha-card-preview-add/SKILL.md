@@ -58,7 +58,7 @@ Use this skill to ensure an **existing** custom card previews completely and cor
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; the card lives under `custom_components/<domain>/www/<card>.js` |
 | `card_file` | no | discovered | the card JS module to complete the preview for |
 | `picker_preview` | no | `true` | whether a live card-picker preview is wanted (`preview: true`) |

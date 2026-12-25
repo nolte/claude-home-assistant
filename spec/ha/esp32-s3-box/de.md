@@ -67,7 +67,7 @@ Verifiziert 2026-08. Die Referenzkonfigurationen teilen **keinen** gemeinsamen F
 - Pin-Werte **MÜSSEN [MUST]** dieser Tabelle entnommen werden statt einem generischen „ESP32-S3"-Pinout. Jede Zelle ist `[bsp]`, soweit der BSP-Header der jeweiligen Generation den Pin definiert (`bsp/esp-box-3`, `bsp/esp-box`, `bsp/esp-box-lite`), und zusätzlich `[ref-config]`, soweit die Referenzkonfiguration dieser Generation ihn tatsächlich deklariert. Beide decken nicht dieselben Zellen ab: **keine Referenzkonfiguration bindet einen Touchscreen**, deshalb sind die Zeilen Touch-Interrupt und roter Haupttaster reine BSP-Angaben ohne ESPHome-seitige Bestätigung; umgekehrt ist die BOX-Lite-Zelle `GPIO1` reine `[ref-config]`-Angabe, weil jener BSP-Header weder einen Mute-Status noch einen GPIO für seine ADC-Taster definiert:
 
 | Funktion | BOX-3 | BOX (Original) | BOX-Lite |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | I²C SCL | `GPIO18` | `GPIO18` | `GPIO18` |
 | I²C SDA | `GPIO8` | `GPIO8` | `GPIO8` |
 | I²S BCLK (SCLK) | `GPIO17` | `GPIO17` | `GPIO17` |

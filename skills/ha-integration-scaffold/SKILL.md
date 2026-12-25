@@ -64,7 +64,7 @@ Use this skill when the user wants to:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `domain` | yes | — | lowercase ASCII slug (`[a-z0-9_]+`); folder name, `manifest.json:domain`, `DOMAIN` constant |
 | `name` | yes | — | human-readable display name |
 | `description` | yes | — | 1–2 sentences for `manifest.json` and `plan.md` |

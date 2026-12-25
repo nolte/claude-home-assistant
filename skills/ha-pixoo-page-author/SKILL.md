@@ -56,7 +56,7 @@ Use this skill to author **one** Pixoo `pages_data` page from an information req
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `requirement` | yes | — | The information to display, in prose |
 | `page_type` | no | inferred | `components` / `PV` / `progress_bar` / `fuel` / `channel` / `clock` / `gif` / `visualizer` |
 | `entities` | no | asked when needed | source entities for the templated fields |
@@ -83,7 +83,7 @@ State the resolved `page_type`, the intended layout (which field at which positi
 Write the page per the spec's MUST rules:
 
 | Type | Load-bearing rules |
-|---|---|
+| --- | --- |
 | `components` | each component has `type` + `position`; `text` sets `content` (templated, upper-cased) with deliberate `font`/`color`/`align`; `image` uses exactly one source; `rectangle` for bars/areas; defer rich graphics to `ha-pixoo-pixel-art-author` |
 | `PV` / `progress_bar` / `fuel` | fill the spec's required fields with guarded templates; choose colors within a coherent palette |
 | `channel` / `clock` / `visualizer` | provide the device/app `id`; note that catalogs are device-specific (`CurClockId` debug method) |

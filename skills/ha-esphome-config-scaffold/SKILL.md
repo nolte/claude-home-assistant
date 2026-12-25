@@ -60,7 +60,7 @@ The user asks for a new ESPHome device config — "scaffold an ESPHome config fo
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `device_name` | yes | — | kebab-case; becomes file name and `${name}` |
 | `board` | yes | — | board/platform family; decides which shared package applies |
 | `concerns` | no | `base` + board family | shared concerns to compose (e.g. i2c) |

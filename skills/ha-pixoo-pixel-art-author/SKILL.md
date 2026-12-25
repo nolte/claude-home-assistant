@@ -56,7 +56,7 @@ Use this skill to author **one** detailed 64×64 pixel-art graphic — an icon, 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `subject` | yes | — | What to depict, in prose |
 | `delivery` | no | inferred | `procedural` (components) or `png_plan` (image build plan) |
 | `palette` | no | derived / asked | a ramp set to reuse for coherence with sibling pages |

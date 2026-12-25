@@ -59,7 +59,7 @@ Use this skill to scaffold **one** stateful helper entity from a described inten
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `intent` | yes | — | What state the helper should hold / do, in prose |
 | `helper_type` | no | inferred from intent | one of the nine helper domains |
 | `object_id` | no | derived (`snake_case`) | the entity slug |
@@ -85,7 +85,7 @@ State the resolved `helper_type`, `object_id`, target file, and assumed defaults
 Write the block under the top-level key, with mandatory + deliberate-default fields:
 
 | Helper | Key | Mandatory / load-bearing fields |
-|---|---|---|
+| --- | --- | --- |
 | `input_boolean` | `input_boolean:` | `object_id`; optional `name`/`icon`/`initial` |
 | `input_button` | `input_button:` | `object_id` (stateless; state = last-press timestamp) |
 | `input_datetime` | `input_datetime:` | ≥1 of `has_date`/`has_time` |

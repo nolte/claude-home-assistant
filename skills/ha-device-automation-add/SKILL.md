@@ -58,7 +58,7 @@ Use this skill to add **one** device-automation kind — a device trigger, condi
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `interaction` | yes | — | the device interaction the automation expresses, in prose |
 | `kind` | no | inferred + confirmed | `trigger` / `condition` / `action` |
@@ -83,7 +83,7 @@ State `domain`, the resolved `kind`, the `CONF_TYPE`(s), whether capabilities ar
 ### 2) Generate
 
 | Kind | Module | Functions | Schema base |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | trigger | `device_trigger.py` | `async_get_triggers` + `async_attach_trigger` | `TRIGGER_BASE_SCHEMA` |
 | condition | `device_condition.py` | `async_get_conditions` + `async_condition_from_config` (`@callback`) | `DEVICE_CONDITION_BASE_SCHEMA` |
 | action | `device_action.py` | `async_get_actions` + `async_call_action_from_config` | `DEVICE_ACTION_BASE_SCHEMA` |

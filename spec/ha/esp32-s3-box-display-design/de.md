@@ -59,7 +59,7 @@ Verifiziert 2026-08.
 - **MUSS [MUST]** die BOX als **Nahbereichsgerät** für etwa **0,5 m** behandeln und **DARF NICHT [MUST NOT]** erwarten, dass irgendetwas unterhalb der Display-Größe quer durch einen Raum lesbar ist. Versalhöhen berechnet mit 0,70 em auf einem 0,152-mm-Pixel `[derived]`:
 
   | Größe | Versalhöhe | Auf 0,5 m | Auf 1,0 m | Bewertung |
-  |---|---|---|---|---|
+  | --- | --- | --- | --- | --- |
   | 12 px | 1,28 mm | 8,8′ | 4,4′ | unter der ~5′-Auflösungsgrenze auf 1 m — nur Nahbereich |
   | 16 px | 1,71 mm | 11,7′ | 5,9′ | lesbar auf 0,5 m, Grenzfall auf 1 m |
   | 20 px | 2,13 mm | 14,7′ | 7,3′ | komfortabel auf 0,5 m |
@@ -75,7 +75,7 @@ Verifiziert 2026-08.
 - **MUSS [MUST]** diese Palette verwenden und **MUSS [MUST]** jeden Eintrag als `color:`-Komponente mit exakt der ID aus der ersten Spalte deklarieren, damit Pages Rollen statt Literale referenzieren `[policy]`. Die Werte lösen die Home-Assistant-**Dark**-Semantik-Tokens über deren Core-Rampen auf `[ha-tokens]`:
 
   | Farb-ID | Hex | HA-Dark-Token | Rolle |
-  |---|---|---|---|
+  | --- | --- | --- | --- |
   | `c_bg` | `000000` | `surface-lower` | vollflächiger Page-Hintergrund |
   | `c_surface` | `202020` | `surface-default` (neutral-10) | Panels und gerahmte Boxen |
   | `c_surface_low` | `141414` | `surface-low` (neutral-05) | vertiefte Bereiche, Statusstreifen |
@@ -107,7 +107,7 @@ Verifiziert 2026-08.
 - **MUSS [MUST]** den Kontrast gegen die **quantisierte** Farbe berechnen, nicht gegen den nominellen Hex-Wert. Gemessen für diese Palette auf den beiden normativen Hintergründen `[derived]`:
 
   | Vordergrund | auf `c_bg` `000000` | auf `c_surface` `202020` |
-  |---|---|---|
+  | --- | --- | --- |
   | `c_text` `FFFFFF` | 21,00 | 16,24 |
   | `c_text_dim` `CCCCCC` | 13,44 | 10,39 |
   | `c_accent` `37C8FD` | 11,12 | 8,60 |
@@ -134,7 +134,7 @@ Verifiziert 2026-08.
 - **MUSS [MUST]** genau diese vier Stufen verwenden und **MUSS [MUST]** je Stufe eine `font:`-Komponente deklarieren, da eine Schrift zur Compile-Zeit pro Größe gerastert wird `[doc]` `[policy]`:
 
   | Font-ID | Größe | HA-Token | Zonenpassung (Schwester-Spec) | Verwendung |
-  |---|---|---|---|---|
+  | --- | --- | --- | --- | --- |
   | `f_caption` | 12 px | `--ha-font-size-s` | Statusstreifen (15 px) | Einheiten, Zeitstempel, Streifen-Labels |
   | `f_body` | 16 px | `--ha-font-size-l` | Header-/Footer-Box (30 px) | primäre und sekundäre Zeilen |
   | `f_display` | 28 px | `--ha-font-size-3xl` | Zentral-Widget (50 px) | der modale Wert |
@@ -157,7 +157,7 @@ Verifiziert 2026-08.
 - **MUSS [MUST]** genau diese Icon-Größen verwenden, je gepaart mit einer Typo-Stufe `[policy]`:
 
   | Größe | Paart mit | Verwendung |
-  |---|---|---|
+  | --- | --- | --- |
   | 24 px | `f_body` (16 px) | Inline-Status-Icon in einer Header- oder Footer-Zeile |
   | 40 px | `f_display` (28 px) | führendes Icon neben dem modalen Wert |
   | 96 px | — | die Hero-Glyphe, die einen Vollbild-Zustand trägt |
@@ -216,7 +216,7 @@ Die Wahl von `type:` ist die folgenreichste Icon-Entscheidung, denn sie entschei
 - **MUSS [MUST]** Icons vor dem Hinzufügen budgetieren, zu den Pro-Pixel-Kosten dieses Panels `[doc]` `[derived]`:
 
   | Form | Byte/px | 24-px-Icon | 40-px-Icon | 96-px-Icon |
-  |---|---|---|---|---|
+  | --- | --- | --- | --- | --- |
   | `BINARY` + `chroma_key` | 0,125 | 72 B | 200 B | 1,1 KiB |
   | `GRAYSCALE` + `alpha_channel` | 1 | 576 B | 1,6 KiB | 9 KiB |
   | `RGB` + `alpha_channel` | 4 | 2,3 KiB | 6,3 KiB | 36 KiB |

@@ -64,7 +64,7 @@ The user wants an ESPHome repository validated automatically — "ESPHome-Config
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `config_root` | no | auto-detected | where device YAML lives |
 | `esphome_version` | no | asked | the pinned version CI validates with |
 | `compile_cadence` | no | scheduled nightly | `scheduled`, `pre-release`, or `manual` |

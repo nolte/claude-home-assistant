@@ -85,7 +85,7 @@ You **don't**:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | the ESPHome config repository |
 | `config_root` | no | auto-detected | where device YAML lives |
 | `severity_threshold` | no | `low` | include findings at or above this severity |
@@ -170,7 +170,7 @@ For each finding:
 ## Aggregate classification
 
 | Aggregate | Definition |
-|---|---|
+| --- | --- |
 | **CONFORMANT** | every applicable dimension PASS — no high or medium findings anywhere |
 | **NEEDS-WORK** | any dimension carries a high or medium finding; the report names which and why |
 

@@ -86,7 +86,7 @@ You **don't**:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | Local repo root (used for installed-files comparison) |
 | `domain` | no | — | Read from `manifest.json` if not provided |
 | `namespace` | no | `default` | Kubernetes namespace |
@@ -182,7 +182,7 @@ Return a structured health report:
 ## Health classification
 
 | State | Definition |
-|---|---|
+| --- | --- |
 | **HEALTHY** | Pod Running + ready; no errors in the log scan; installed files match local repo |
 | **DEGRADED** | Pod Running + ready, but errors in the log scan or installed-files mismatch (e.g. stale files) |
 | **DOWN** | Pod not Running, not ready, or HA process not listening on the health endpoint |

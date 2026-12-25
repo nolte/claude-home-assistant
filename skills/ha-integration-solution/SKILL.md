@@ -70,7 +70,7 @@ Use this skill when the user describes a **device/cloud/API integration result**
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `requirement` | yes | — | The desired device/cloud/API result, in prose |
 | `domain` | no | derived from scaffold | the integration domain; threaded into every step |
 | `target_dir` | no | working dir | repo root; passed through to dispatched skills |
@@ -86,7 +86,7 @@ Resolve the owning skill for each building block **at runtime**, by matching the
 ## Decomposition heuristic (requirement shape → building block → owning skill)
 
 | The requirement needs… | Building block | Owning skill |
-|---|---|---|
+| --- | --- | --- |
 | a new integration skeleton (manifest, `__init__`, config entry, RuntimeData) | greenfield hub | `ha-integration-scaffold` |
 | user setup, multi-step/tenant, reauth, reconfigure, or zeroconf config step | config flow | `ha-config-flow-augment` |
 | a post-setup config option retrofitted into the options flow | options flow | `ha-options-flow-augment` |

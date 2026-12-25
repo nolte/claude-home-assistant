@@ -59,7 +59,7 @@ Use this skill to add scene / reproduce-state support to an existing integration
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `states` | yes | — | the domain's settable states, in prose, that a scene should restore |
 | `service_map` | no | derived + confirmed | the service action(s) per state |

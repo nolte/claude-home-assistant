@@ -64,7 +64,7 @@ Use this skill when an existing integration's entities should group into one or 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root of the existing integration |
 | `topology` | yes | — | `single` / `hub-and-children` / `per-device` |
 | `identifier_source` | yes | — | the stable per-device id from the backend (serial, id, MAC, …) |

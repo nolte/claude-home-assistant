@@ -51,7 +51,7 @@ Use this skill to augment the test suite of an existing HA Custom Integration wi
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `kind` | yes | — | `platform`, `service`, `helpers`, `lovelace_cleanup` |
 | `platform_name` | when `kind=platform` | — | `sensor`, `binary_sensor`, … |
@@ -72,7 +72,7 @@ Read `domain` from `manifest.json`. Identify the source module to test against. 
 ### 2) Apply edits
 
 | `kind` | Files |
-|---|---|
+| --- | --- |
 | `platform` | `tests/test_<platform>.py` (incl. a `snapshot_platform` entity/registry snapshot test via `syrupy` + the `snapshot` / `entity_registry` fixtures); possibly `tests/conftest.py` (additional fixtures); possibly `tests/fixtures/<platform>.json`; `tests/snapshots/*.ambr` for the syrupy snapshot |
 | `service` | `tests/test_services.py` (create or extend) |
 | `helpers` | `tests/test_helpers.py` (create or extend) |

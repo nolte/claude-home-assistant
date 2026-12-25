@@ -58,7 +58,7 @@ Use this skill to make an existing integration installable and updatable through
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root of the integration repository |
 | `distribution` | no | `zip` | `zip` (recommended) or `default-branch` |
 | `min_ha_version` | no | asked when relevant | `hacs.json:homeassistant` floor |

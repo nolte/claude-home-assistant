@@ -65,7 +65,7 @@ Use this skill to scaffold **one** active platform entity — a command-driven d
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `capability` | yes | — | the device capability the entity expresses, in prose |
 | `platform` / `domain` | no | inferred + confirmed | the active platform, e.g. `climate` / `cover` / `light` |
@@ -91,7 +91,7 @@ State `domain`, the resolved platform + family, the `*EntityFeature` flags to se
 ### 2) Generate
 
 | Family | Spec | Example base class | Example flag → method |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | controls | `ha/entity-platforms-controls` | `LockEntity` / `ValveEntity` / `SirenEntity` | `LockEntityFeature.OPEN` → `async_open` |
 | climate | `ha/entity-platforms-climate` (+ `climate` in `ha/entity-platform-types`) | `FanEntity` / `WaterHeaterEntity` / `ClimateEntity` | `ClimateEntityFeature.TARGET_TEMPERATURE` → `async_set_temperature` |
 | devices | `ha/entity-platforms-devices` | `StateVacuumEntity` / `LawnMowerEntity` | `VacuumEntityFeature.START` → `async_start` |
