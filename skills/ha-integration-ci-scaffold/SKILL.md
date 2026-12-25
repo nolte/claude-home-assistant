@@ -58,7 +58,7 @@ Use this skill to add the HA-specific CI validation to a Custom Integration repo
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root of the integration repository |
 | `hacs_distributed` | no | inferred from `hacs.json` presence | whether to add the HACS validation step |
 | `python_matrix` | no | current HA-supported versions | the pytest Python-version matrix |

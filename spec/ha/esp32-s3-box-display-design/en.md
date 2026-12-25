@@ -59,7 +59,7 @@ Verified 2026-08.
 - **MUST** treat the BOX as a **near-field device** designed for roughly **0.5 m**, and **MUST NOT** expect anything below the display size to be readable across a room. Cap heights are computed at 0.70 em on a 0.152 mm pixel `[derived]`:
 
   | Size | Cap height | At 0.5 m | At 1.0 m | Verdict |
-  |---|---|---|---|---|
+  | --- | --- | --- | --- | --- |
   | 12 px | 1.28 mm | 8.8′ | 4.4′ | below the ~5′ resolution limit at 1 m — near-field only |
   | 16 px | 1.71 mm | 11.7′ | 5.9′ | readable at 0.5 m, at the limit at 1 m |
   | 20 px | 2.13 mm | 14.7′ | 7.3′ | comfortable at 0.5 m |
@@ -75,7 +75,7 @@ Verified 2026-08.
 - **MUST** use this palette, and **MUST** declare each entry as a `color:` component carrying exactly the id in the first column, so pages reference roles rather than literals `[policy]`. Values resolve the Home Assistant **dark** semantic tokens through their core ramps `[ha-tokens]`:
 
   | Colour id | Hex | HA dark token | Role |
-  |---|---|---|---|
+  | --- | --- | --- | --- |
   | `c_bg` | `000000` | `surface-lower` | full-bleed page background |
   | `c_surface` | `202020` | `surface-default` (neutral-10) | panels and framed boxes |
   | `c_surface_low` | `141414` | `surface-low` (neutral-05) | recessed areas, status strip |
@@ -107,7 +107,7 @@ Verified 2026-08.
 - **MUST** compute contrast against the **quantised** colour, not the nominal hex. Measured for this palette on the two normative backgrounds `[derived]`:
 
   | Foreground | on `c_bg` `000000` | on `c_surface` `202020` |
-  |---|---|---|
+  | --- | --- | --- |
   | `c_text` `FFFFFF` | 21.00 | 16.24 |
   | `c_text_dim` `CCCCCC` | 13.44 | 10.39 |
   | `c_accent` `37C8FD` | 11.12 | 8.60 |
@@ -134,7 +134,7 @@ Verified 2026-08.
 - **MUST** use exactly these four steps, and **MUST** declare one `font:` component per step, since a font is rasterised per size at compile time `[doc]` `[policy]`:
 
   | Font id | Size | HA token | Zone fit (sibling spec) | Use |
-  |---|---|---|---|---|
+  | --- | --- | --- | --- | --- |
   | `f_caption` | 12 px | `--ha-font-size-s` | status strip (15 px) | units, timestamps, strip labels |
   | `f_body` | 16 px | `--ha-font-size-l` | header / footer box (30 px) | primary and secondary lines |
   | `f_display` | 28 px | `--ha-font-size-3xl` | centre widget (50 px) | the modal value |
@@ -157,7 +157,7 @@ Verified 2026-08.
 - **MUST** use exactly these icon sizes, each pairing with a type step `[policy]`:
 
   | Size | Pairs with | Use |
-  |---|---|---|
+  | --- | --- | --- |
   | 24 px | `f_body` (16 px) | inline status icon in a header or footer line |
   | 40 px | `f_display` (28 px) | leading icon beside the modal value |
   | 96 px | — | the hero glyph that carries a full-screen state |
@@ -216,7 +216,7 @@ The choice of `type:` is the single most consequential icon decision, because it
 - **MUST** budget icons before adding them, at this panel's per-pixel costs `[doc]` `[derived]`:
 
   | Form | Bytes/px | 24 px icon | 40 px icon | 96 px icon |
-  |---|---|---|---|---|
+  | --- | --- | --- | --- | --- |
   | `BINARY` + `chroma_key` | 0.125 | 72 B | 200 B | 1.1 KiB |
   | `GRAYSCALE` + `alpha_channel` | 1 | 576 B | 1.6 KiB | 9 KiB |
   | `RGB` + `alpha_channel` | 4 | 2.3 KiB | 6.3 KiB | 36 KiB |

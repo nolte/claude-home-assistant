@@ -81,7 +81,7 @@ You **don't**:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root containing `custom_components/<domain>/` |
 | `domain` | no | — | read from `manifest.json` if not provided |
 | `target_tier` | no | declared tier, else `bronze` | `bronze` / `silver` / `gold` / `platinum` for the quality-scale dimension |
@@ -159,7 +159,7 @@ For each finding:
 ## Aggregate classification
 
 | Aggregate | Definition |
-|---|---|
+| --- | --- |
 | **CONFORMANT** | every dimension PASS — no high or medium findings in any dimension |
 | **NEEDS-WORK** | any dimension has a high or medium finding; the report names which dimension(s) and why |
 

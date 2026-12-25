@@ -33,7 +33,7 @@ probability. A requirement is `confirmed` only after an explicit teach-back.
 ### Gap matrix
 
 | Dimension | Applicable | `c_d` | Uncertainty source | Evidence event |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | `functional` | yes | 0.85 | specification (fold-in shape was undecided) | answer (router-invariant decision) + teach-back 2026-07-23; `k = 2` divergence check (merge vs. sub-orchestrators) drove the question |
 | `non_functional` | yes | 0.8 | specification (versioning undecided) | answer (lockstep versioning) + teach-back 2026-07-23 |
 | `constraints` | yes | 0.85 | specification (base-package distribution undecided) | answer (spec-only `inherits:`) + teach-back; `k = 2` check (fourth marketplace entry vs. `inherits:`) drove the question |

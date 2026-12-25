@@ -64,7 +64,7 @@ Use this skill to audit an existing **panel-level** artifact — a custom sideba
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `panel` | no | discovered + confirmed | path/identifier of the panel artifact (custom panel JS + `panel_custom` config, or the panel-mode/custom view config) |
 | `target_devices` | no | `mobile + desktop` | mobile is always audited; add tablet/desktop as needed |

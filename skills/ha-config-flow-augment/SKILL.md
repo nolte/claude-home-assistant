@@ -65,7 +65,7 @@ Use this skill when the user wants to:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root of the existing integration |
 | `pattern` | yes | — | one of `tenant-step`, `zeroconf`, `reauth`, `reconfigure`, `oauth` |
 | `service_type` | only for `zeroconf` | `_<domain>._tcp.local.` | mDNS service-type string |
@@ -97,7 +97,7 @@ Read `domain` from `manifest.json`. Resolve the pattern, and pattern-specific in
 Append the relevant code, strings, manifest changes, and tests for the chosen pattern. Each pattern is documented in the spec — keep operations idempotent and additive.
 
 | Pattern | Files touched |
-|---|---|
+| --- | --- |
 | `tenant-step` | `config_flow.py`, `const.py` (new `CONF_TENANT_SLUG`), `strings.json`, `translations/*.json`, `tests/test_config_flow.py` |
 | `zeroconf` | `config_flow.py`, `manifest.json`, `tests/test_config_flow.py`, `tests/conftest.py` (or `tests/helpers.py`) for `_make_zeroconf_info` helper |
 | `reauth` | `config_flow.py`, `strings.json`, `translations/*.json`, `tests/test_config_flow.py` |

@@ -60,7 +60,7 @@ Use this skill to add **one or more** Voice & AI surfaces — intent handlers, a
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `capability` | yes | — | the Voice & AI capability, in prose |
 | `surfaces` | yes | resolved in pre-flight | which of intents / conversation entity / LLM tools |
@@ -87,7 +87,7 @@ State `domain`, the in-scope surface(s), for tools the role (expose/consume), an
 ### 2) Generate
 
 | Surface | Artefacts | Key contract |
-|---|---|---|
+| --- | --- | --- |
 | intents | `IntentHandler` subclass(es) + `intent.async_register` in setup | `intent_type`, `slot_schema`, `async_handle -> IntentResponse`, built-in intents, no deprecated ones |
 | conversation entity | `conversation.py` with a `ConversationEntity` | `supported_languages`, `_async_handle_message -> ConversationResult`, no I/O in getters |
 | LLM tools | `llm.Tool` subclass(es) + an `API` subclass | `async_call -> JsonObjectType`, `HomeAssistantError`; `async_register_api` + `entry.async_on_unload(unreg)`; `api_prompt` |

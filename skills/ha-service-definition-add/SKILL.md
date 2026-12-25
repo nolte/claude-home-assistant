@@ -51,7 +51,7 @@ Use this skill to add one HA service per call to an existing Custom Integration.
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `service_name` | yes | — | lowercase snake_case ASCII |
 | `description` | yes | — | 1–2 sentences |

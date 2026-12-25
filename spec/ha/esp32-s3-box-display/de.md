@@ -130,7 +130,7 @@ Verifiziert 2026-08.
 - Bildschirme **SOLLTEN [SHOULD]** aus diesem Zonenraster komponiert werden, abgeleitet aus dem Referenz-Layout, statt pro Seite Koordinaten zu erfinden `[ref-config]` `[policy]`:
 
 | Zone | Rechteck (x, y, b, h) | Zweck |
-|---|---|---|
+| --- | --- | --- |
 | Vollflächiger Hintergrund | `0, 0, 320, 240` | `fill()` oder zentrierte vollflächige Illustration |
 | Kopfbox | `20, 20, 280, 30` | Primärzeile (Anfrage / Titel), Text eingerückt bei `30, 25` |
 | Zentrums-Widget | `80, 40, 160, 50` | Modaler Wert (Timer, große Zahl), Text verankert bei `120, 47` |

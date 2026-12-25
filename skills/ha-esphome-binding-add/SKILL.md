@@ -68,7 +68,7 @@ The user wants Home Assistant to drive what an ESPHome device shows or does — 
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `device_file` | yes | — | the existing device YAML (or the package that owns the concern) |
 | `value_or_command` | yes | — | what Home Assistant should drive, in prose |
 | `mechanism` | no | derived from the rule | override only with a stated reason |

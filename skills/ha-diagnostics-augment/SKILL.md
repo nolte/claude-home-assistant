@@ -61,7 +61,7 @@ Use this skill to enrich an existing integration's diagnostics beyond the scaffo
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `to_redact_extra` | no | derived | extra `TO_REDACT` keys beyond the derived credential/identifier set |
 | `device_diagnostics` | no | asked when relevant | whether to add `async_get_device_diagnostics` |

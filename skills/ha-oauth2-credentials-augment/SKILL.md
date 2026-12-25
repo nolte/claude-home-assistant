@@ -62,7 +62,7 @@ Use this skill to add the OAuth2 / Application Credentials flow to an existing i
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `authorize_url` / `token_url` | yes | — | the provider OAuth2 endpoints (HTTPS) |
 | custom implementation / PKCE | no | asked when needed | `async_get_auth_implementation` / `LocalOAuth2ImplementationWithPkce` |

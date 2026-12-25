@@ -59,7 +59,7 @@ Use this skill when an existing integration's stored config-entry shape changed 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root of the existing integration |
 | `change` | yes | — | the schema change in prose (which keys rename / move / split / default) |
 | `breaking` | no | inferred + confirmed | breaking (major `VERSION`) vs. backward-compatible (`MINOR_VERSION`) |

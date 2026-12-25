@@ -72,7 +72,7 @@ The user wants content on an ESPHome device's panel — "was soll auf dem Displa
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `device_file` | yes | — | the device YAML whose display is being authored |
 | `states` | yes | — | the reachable states, including the degraded ones |
 | `rendering_path` | no | asked | `display-pages` or `lvgl`; existing choice in the config wins |

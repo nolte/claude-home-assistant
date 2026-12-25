@@ -64,7 +64,7 @@ Use this skill when the user describes a **Pixoo display result** that likely ne
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `requirement` | yes | — | The desired Pixoo display result, in prose |
 | `target_dir` | no | working dir | repo / HA config root, passed through to dispatched skills |
 | `device_entity` | no | asked when needed | the target `sensor.<name>_current_page` entity (service target) |
@@ -77,7 +77,7 @@ Resolve the owning skill for each artifact **at runtime**, by matching the requi
 ## Decomposition heuristic (requirement → artifact → skill)
 
 | The requirement needs… | Artifact | Owning skill |
-|---|---|---|
+| --- | --- | --- |
 | an info layout (text/data, special page PV/progress_bar/fuel, native channel/clock/gif/visualizer) | a `pages_data` page | `ha-pixoo-page-author` (step 1 — owns the page structure) |
 | a detailed pixel-art graphic (icon, illustration) with shading/contours, embedded in a page | pixel-art (procedural components or a 64×64 image plan) | `ha-pixoo-pixel-art-author` (fills a page slot) |
 | a moving display (motion, color animation, ticking/pulsing) | animated `components` page + driving automation | `ha-pixoo-animation-author` (adds the temporal dimension to a page) |

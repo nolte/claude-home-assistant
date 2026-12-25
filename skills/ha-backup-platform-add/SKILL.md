@@ -57,7 +57,7 @@ Use this skill to add **one** backup-platform surface — pre/post backup hooks 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `need` | yes | — | the integration type / backup need, in prose |
 | `surface` | no | inferred + confirmed | `hooks` / `agent` |
@@ -82,7 +82,7 @@ State `domain`, the resolved `surface`, and (for an agent) the `name`/`unique_id
 ### 2) Generate
 
 | Surface | Module exports |
-|---|---|
+| --- | --- |
 | hooks | `async_pre_backup(hass)` + `async_post_backup(hass)` (top-level async, symmetric pause/resume) |
 | agent | `async_get_backup_agents(hass)` (empty list without a loaded config entry) + `async_register_backup_agents_listener` (`@callback`) + a `BackupAgent` subclass (`domain`/`name`/`unique_id`, upload/download/list/get/delete, `BackupAgentError`/`BackupNotFound`) |
 

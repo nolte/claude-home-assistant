@@ -56,7 +56,7 @@ Use this skill to author **one** animated Pixoo display from a described motion 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `motion` | yes | — | The desired animation/effect, in prose |
 | `model` | no | inferred | `procedural` (phase-driven components) or `gif` (pre-rendered embedding) |
 | `driver` | no | `duration` | `duration` (self-driving) or `update_page` (looped automation) |

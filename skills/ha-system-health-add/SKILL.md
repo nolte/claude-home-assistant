@@ -60,7 +60,7 @@ Use this skill to add a system health info provider to an existing integration �
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `backend_state` | yes | — | the backend state the page should surface, in prose |
 | `endpoints` | no | derived | reachability URLs for `async_check_can_reach_url` |

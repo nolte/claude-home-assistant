@@ -84,7 +84,7 @@ Read-only Audit. Der Skill liest `manifest.json`, `quality_scale.yaml` und die C
 - **MUSS [MUST]** jede als `done` deklarierte Schlüssel-Regel mit Sibling-Spec gegen Code-Evidenz prüfen:
 
   | Regel | Spec | Evidenz-Check |
-  |---|---|---|
+  | --- | --- | --- |
   | `runtime-data` | `ha/runtime-data-pattern` | `entry.runtime_data` genutzt, **kein** `hass.data[DOMAIN]` |
   | `config-flow`, `test-before-configure`, `test-before-setup`, `unique-config-entry` | `ha/config-flow-patterns` | `config_flow.py` vorhanden; `_abort_if_unique_id_configured`; Setup-Tests |
   | `parallel-updates` | `ha/entity-architecture`, `ha/coordinator-patterns` | `PARALLEL_UPDATES`-Konstante pro Plattform-Modul |

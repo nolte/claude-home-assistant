@@ -70,7 +70,7 @@ Use this skill to bring an existing Custom Integration under `custom_components/
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root containing `custom_components/<domain>/` |
 | `target_tier` | no | `bronze` | `bronze`/`silver`/`gold`/`platinum`; `platinum` enables the strict-typing pass |
 | `apply` | no | `true` | `true` applies the mechanical fixes; `false` reports only (dry-run) |

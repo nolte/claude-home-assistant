@@ -63,7 +63,7 @@ Use this skill to author **one** derived/statistical helper sensor from a descri
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `intent` | yes | — | Which derived value to compute, in prose |
 | `integration` | no | inferred from intent | one of the eleven listed |
 | `source` | no | asked when needed | source entity / entities (`bayesian` uses `observations`) |
@@ -91,7 +91,7 @@ State the resolved `integration`, source(s), target file, and assumed defaults i
 Write the block. Most are `sensor:`/`binary_sensor:` platform entries; `utility_meter:` is top-level; `group` is a modern per-domain block.
 
 | Integration | Key / platform | Produces | Math-bearing field(s) |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `bayesian` | `binary_sensor` / `bayesian` | on/off + `probability` | `prior`, `observations`, `prob_given_true/false` |
 | `derivative` | `sensor` / `derivative` | rate per `unit_time` | `source`, `unit_time`, `time_window` |
 | `filter` | `sensor` / `filter` | smoothed value | `entity_id`, ordered `filters`, `window_size` |

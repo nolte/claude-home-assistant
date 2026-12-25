@@ -56,7 +56,7 @@ Use this skill when the user wants to add a custom Lovelace card to an existing 
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `card_type` | yes | — | lowercase kebab-case, prefixed with `<domain>` |
 | `display_name` | yes | — | card-picker name |

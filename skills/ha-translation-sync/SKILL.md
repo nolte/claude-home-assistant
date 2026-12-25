@@ -54,7 +54,7 @@ Use this skill to align `strings.json` with every `translations/<lang>.json` fil
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `mode` | no | `report` | `report` or `apply` |
 

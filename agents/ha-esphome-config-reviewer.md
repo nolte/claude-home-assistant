@@ -86,7 +86,7 @@ You **don't**:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | the ESPHome config repository |
 | `device_file` | yes | — | the device YAML to review |
 | `device_spec` | no | inferred | the device spec to check against for known hardware (e.g. the BOX family) |
@@ -170,7 +170,7 @@ For each finding:
 ## Aggregate classification
 
 | Aggregate | Definition |
-|---|---|
+| --- | --- |
 | **CONFORMANT** | every applicable dimension PASS — no high or medium findings anywhere |
 | **NEEDS-WORK** | any dimension carries a high or medium finding; the report names which and why |
 

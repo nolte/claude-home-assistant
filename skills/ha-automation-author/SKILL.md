@@ -63,7 +63,7 @@ Use this skill to author **one** non-blueprint automation-logic or command artif
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `intent` | yes | — | What the artifact should do, in prose |
 | `artifact_type` | no | inferred from intent | `automation` / `script` / `scene` / `template` / `rest_command` / `shell_command` / `python_script` |
 | `target_dir` | no | working dir | Repo / HA config root |
@@ -89,7 +89,7 @@ State the resolved `artifact_type`, target file path, and every assumed default 
 Write the artifact per the topic spec's MUST rules:
 
 | Type | Key / location | Load-bearing rules |
-|---|---|---|
+| --- | --- | --- |
 | `automation` | `automation:` in `automations.yaml`/`packages/` | plural `triggers`/`conditions`/`actions`; stable `id`; English `alias`; deliberate `mode`(+`max`); event-driven trigger over polling |
 | `script` | `script:` in `scripts.yaml`/`packages/` | `sequence`; public `fields`(+selectors) vs internal `variables`; deliberate `mode` |
 | `scene` | `scene:` in `scenes.yaml`/`packages/` | attributes only in nested `state:`; activate via `scene.turn_on` |

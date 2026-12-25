@@ -60,7 +60,7 @@ Use this skill to add event **firing** and/or **listening** to an existing integ
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `direction` | yes | asked | `fire` / `listen` / `both` |
 | `occurrence` | yes | — | the occurrence the event expresses, in prose |
@@ -87,7 +87,7 @@ State `domain`, the resolved `direction`, the event type (`<domain>_event`), the
 ### 2) Generate
 
 | Direction | Where | Calls |
-|---|---|---|
+| --- | --- | --- |
 | fire | `async_setup_entry` (`__init__.py`) | `hass.bus.async_fire("<domain>_event", event_data)` with documented shape (+ `device_id` when device-related) |
 | listen | `async_setup_entry` (`__init__.py`) | `hass.bus.async_listen` / `async_listen_once` → `@callback` listener; `entry.async_on_unload(unsub)` (or teardown in `async_unload_entry`) |
 | both | both | the union of the above |

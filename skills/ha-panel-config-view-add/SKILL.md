@@ -65,7 +65,7 @@ Use this skill to give an **existing** custom panel a complete, correct configur
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; the panel lives under `custom_components/<domain>/www/<panel>.js` (or a frontend build) |
 | `panel_file` | no | discovered | the panel JS module to add/complete the config view for |
 | `options` | no | asked | the option fields to expose, each classified deploy-time vs runtime |

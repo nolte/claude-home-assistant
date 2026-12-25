@@ -70,7 +70,7 @@ Use this skill to add **one** custom panel — a full-page custom element regist
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; target for `module_url` must be resolvable (e.g. `www/` → `/local/`) |
 | `page` | yes | — | the full-page sidebar page in prose; the skill derives `url_path` and panel name |
 | `url_path` | no | derived + confirmed | unique per `panel_custom` entry |

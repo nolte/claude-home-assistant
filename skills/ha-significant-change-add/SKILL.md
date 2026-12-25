@@ -56,7 +56,7 @@ Use this skill to add the `significant_change.py` module to an existing integrat
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root; `custom_components/<domain>/manifest.json` must exist |
 | `entity_types` | yes | — | the exported entity types / device classes with continuous values |
 | `thresholds` | no | derived + confirmed | per-device-class absolute thresholds (e.g. temperature >= X) |

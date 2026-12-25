@@ -54,7 +54,7 @@ Use this skill to audit an existing HA Custom Integration against every MUST rul
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `severity_threshold` | no | `low` | report findings at or above this severity |
 
@@ -71,7 +71,7 @@ Use this skill to audit an existing HA Custom Integration against every MUST rul
 Run `grep`-based pattern checks for each rule:
 
 | Rule | Pattern / source |
-|---|---|
+| --- | --- |
 | API path whitelist | `_API_PATH_RE` or similar in `api.py`; `session.{get,post,put,patch,delete}` calls |
 | Bearer-token gating | `Authorization` header occurrences across modules |
 | Config-flow input validation | `vol.Schema` constructs in `config_flow.py` |
@@ -103,7 +103,7 @@ Emit Markdown findings (one per logical issue, even when multiple call sites mat
 End with a summary table:
 
 | Severity | Count |
-|---|---|
+| --- | --- |
 | high | N |
 | medium | N |
 | low | N |

@@ -64,7 +64,7 @@ Use this skill to add **one** post-setup option to an existing integration — a
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root of the existing integration |
 | `option_key` | yes | — | lowercase snake_case key stored in `entry.options` |
 | `option_type` | yes | — | selector/type (`bool`, `int` min/max/step, `select` options, `str`, …) |

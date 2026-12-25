@@ -58,7 +58,7 @@ Use this skill to audit an existing HA Custom Integration against `ha/quality-sc
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `target_dir` | yes | — | repo root |
 | `target_tier` | no | declared tier, else `bronze` | `bronze` / `silver` / `gold` / `platinum` |
 | `severity_threshold` | no | `low` | report findings at or above this severity |
@@ -80,7 +80,7 @@ Parse `manifest.json:quality_scale` (the declared tier) and `quality_scale.yaml:
 ### 2) Check
 
 | Check | Source | Finding |
-|---|---|---|
+| --- | --- | --- |
 | Tier declared | `manifest.json:quality_scale` ∈ {bronze,silver,gold,platinum} | missing → high; `no_score`/`internal`/`legacy`/`custom` → high |
 | YAML shape | `quality_scale.yaml:rules` per-rule status | file missing → high; `exempt` without `comment` → high |
 | Cumulative | rule set of target tier + all tiers below | any rule `todo`/missing/unjustified-`exempt` → high |
@@ -105,7 +105,7 @@ Emit Markdown findings (one per rule, even when several call sites match):
 End with a summary table:
 
 | Severity | Count |
-|---|---|
+| --- | --- |
 | high | N |
 | medium | N |
 | low | N |

@@ -75,7 +75,7 @@ You **don't**:
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `mode` | no | `provision` | `provision` or `teardown` |
 | `namespace` | no | `default` | Kubernetes namespace |
 | `statefulset_name` | no | `homeassistant` | Yields the stable pod `<name>-0` |
@@ -237,7 +237,7 @@ The PVC delete is mandatory — it is not removed automatically with the Statefu
 ## Failure modes and reporting
 
 | Failure | Detection | Classification |
-|---|---|---|
+| --- | --- | --- |
 | wrong / unreachable context | non-zero `cluster-info` | FAIL — pre-flight |
 | no StorageClass | empty storageclass list | FAIL — pre-flight |
 | image pull / PVC unbound | rollout timeout + `describe` | FAIL — rollout |

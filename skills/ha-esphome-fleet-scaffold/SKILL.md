@@ -67,7 +67,7 @@ The user is setting up or restructuring an ESPHome **repository** — "set up a 
 ## Inputs
 
 | Input | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `mode` | no | auto-detected | `greenfield` (no device files yet) or `restructure` (existing ones found) |
 | `config_root` | no | `src/` | where device YAML lives; existing root wins over the default |
 | `board_families` | no | asked | the board(s) the fleet starts with — one board package each |

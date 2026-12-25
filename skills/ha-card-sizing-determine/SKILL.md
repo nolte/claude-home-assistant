@@ -67,7 +67,7 @@ Use this skill when an **existing** custom Lovelace card or panel needs its size
 ## Inputs
 
 | Field | Required | Default | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `card_file` | yes | — | path to the existing card/panel module whose sizing is determined |
 | `content_shape` | no | inferred + confirmed | content-dependent vs. deterministic; inferred from the card, confirmed with the user |
 | `view_targets` | no | all | which view types matter (sections / masonry / panel / stacks); default: all |
