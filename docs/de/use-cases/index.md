@@ -39,6 +39,10 @@ Den vollständigen, automatisch generierten Katalog — mit einer Beschreibung j
 - **Specs** unter `spec/` sind die Quelle der Wahrheit: `spec/ha/*` für HA-interne Verträge (gegen die offizielle HA-Doku verifiziert), `spec/claude/*` für die Skills und Agents selbst. Jede Skill und jeder Agent ist an ihre bzw. seine Spec gebunden.
 - **`*-solution`-Front-Doors** sind der empfohlene Einstiegspunkt pro Domain-Anwendungsfall, sobald mehr als ein Artefakt nötig ist.
 
+## Teilweise gebaut
+
+[Von Deiner Wohnung zum interaktiven 3D-Dashboard](3d-home-dashboard.md): Ein Interview erfasst Deine Wohnung und Deinen Garten, ein Generator baut daraus ein 3D-Modell, und eine Card zeigt dieses Modell mit Live-Entitäten. Interview, Generator und Prüfer existieren — steig mit `ha-home-solution` ein. Die Card ist spezifiziert, aber nicht gebaut; der Weg endet vorerst bei einer geprüften Modelldatei.
+
 ## Noch nicht abgedeckt
 
 ESPHome-Custom-Components und Home-Assistant-Add-ons (Docker / s6) sind vorgesehene Anwendungsfälle, aber das Plugin liefert dafür noch **keine** Skills. Die Erwähnung von ESPHome / Add-ons im Tagline beschreibt die Roadmap, nicht den aktuellen Stand.

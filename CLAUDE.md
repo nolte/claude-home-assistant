@@ -14,7 +14,8 @@ Orientation for Claude Code and contributors working inside this repository.
 - `agents/<name>.md` — reusable sub-agents (when present)
 - `spec/` — bilingual specifications (EN canonical, DE translation)
 - `docs/` — MkDocs source (bilingual once content lands; DE-first)
-- `tests/` — repo-local test harness (placeholder until first runtime check exists)
+- `scripts/home3d/` — description validator, `.glb` generator and checker, and plan drawing for the 3D home model (Python standard library only; `python3 scripts/home3d --help`)
+- `tests/` — repo-local tests (`tests/home3d/` covers `scripts/home3d/`)
 
 Plugin skills are namespaced by plugin name — for example `/claude-home-assistant:<skill>`.
 
@@ -23,7 +24,7 @@ Plugin skills are namespaced by plugin name — for example `/claude-home-assist
 Local automation runs through `Taskfile.yml`:
 
 - `task lint` — pre-commit checks
-- `task test` — test suite (placeholder — no runtime tests yet)
+- `task test` — test suite (`python3 -m unittest discover -s tests/home3d`)
 - `task docs` — build the MkDocs site
 - `task plugin:reload` — launch Claude Code with this repo loaded as a plugin (dogfooding)
 

@@ -28,6 +28,7 @@ Quality-Scale-Marker: Custom Cards sind **nicht Teil der HA-Quality-Scale**; der
 - Übersetzungen der Editor-Labels — eigene Achse, adressiert in `ha/translations`
 - Daten-Beschaffung im Editor (`hass`-States, Service-Calls) jenseits der Editor-Lifecycle-Properties — adressiert in `ha/frontend-data-api`
 - `tap_action`, `more-info` oder andere Card-Interaktions-Pattern — nicht Teil der grafischen Editor-Oberfläche
+- Die 3D-Wohnungsansicht — `ha/lovelace-3d-home-view` §A deklariert eine Abweichung für das Integrations-Domain-Präfix des Editor-Elementnamens, nur für jene Card; die Regeln hier bleiben für jede andere Card unverändert
 
 ## Anforderungen
 

@@ -77,6 +77,7 @@ plugins:
             Lovelace frontend (TS / JS): Lovelace-Frontend (TS / JS)
             Automations and blueprints: Automationen und Blueprints
             Divoom Pixoo display: Divoom-Pixoo-Display
+            3D home dashboard: 3D-Wohnungs-Dashboard
             Run and test on a dev HA: Auf einer Dev-HA testen
             Review and harden: Review und Härtung
 
@@ -139,6 +140,7 @@ nav:
       - Lovelace frontend (TS / JS): en/use-cases/lovelace-frontend.md
       - Automations and blueprints: en/use-cases/automations-blueprints.md
       - Divoom Pixoo display: en/use-cases/pixoo-display.md
+      - 3D home dashboard: en/use-cases/3d-home-dashboard.md
       - Run and test on a dev HA: en/use-cases/dev-testing.md
       - Review and harden: en/use-cases/review-hardening.md
   # Directory references so mkdocs-literate-nav expands each SUMMARY.md into the

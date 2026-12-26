@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "kind": "garden",
+  "name": "Example yard",
+  "origin": "north-west corner of the plot, ground level",
+  "north_offset_deg": 0,
+  "floors": [
+    { "key": "ground", "name": "Outside", "level": 0, "elevation": 0, "height": 1.8 }
+  ],
+  "rooms": [
+    { "key": "lawn", "floor": "ground", "name": "Lawn", "surface": "lawn",
+      "outline": [[0, 0], [20, 0], [20, 7], [0, 7]] },
+    { "key": "terrace", "floor": "ground", "name": "Terrace", "surface": "paving",
+      "outline": [[0, 7], [6, 7], [6, 15], [0, 15]], "elevation": 0.1 },
+    { "key": "vegetables", "floor": "ground", "name": "Vegetable patch", "surface": "soil",
+      "outline": [[14.7, 7], [20, 7], [20, 15], [14.7, 15]] },
+    { "key": "path", "floor": "ground", "name": "Path", "surface": "gravel",
+      "outline": [[6, 13.7], [14.7, 13.7], [14.7, 15], [6, 15]] }
+  ],
+  "walls": [
+    { "key": "fence_north", "floor": "ground", "from": [0, 0], "to": [20, 0], "look": "fence" },
+    { "key": "hedge_west", "floor": "ground", "from": [0, 0.3], "to": [0, 15], "look": "hedge" }
+  ],
+  "openings": [
+    { "key": "street_gate", "type": "gate", "wall": "fence_north", "offset": 10, "width": 1.2,
+      "opens_into": "lawn" }
+  ],
+  "furniture": [
+    { "key": "tool_shed", "room": "lawn", "type": "shed", "at": [18, 2], "size": [2.4, 2.2, 1.8] }
+  ],
+  "beds": [
+    { "key": "raised", "room": "vegetables", "bed_type": "raised_bed", "at": [17.5, 10],
+      "size": [1.2, 0.6, 3.0] },
+    { "key": "herbs", "room": "vegetables", "bed_type": "ground_bed", "at": [17.5, 13.5],
+      "size": [3.0, 0, 1.0] }
+  ],
+  "plants": [
+    { "key": "tomatoes", "bed": "raised", "form": "crop", "height": 1.2, "spread": 0.5,
+      "at": [0, 0], "count": 4, "spacing": 0.6, "rotation_deg": 90 },
+    { "key": "apple", "room": "lawn", "form": "tree", "height": 4.0, "spread": 3.0, "at": [5, 3.5] },
+    { "key": "thuja", "room": "lawn", "form": "conifer", "height": 2.5, "spread": 1.0, "at": [12, 5.5],
+      "count": 3, "spacing": 1.2 }
+  ],
+  "anchors": [
+    { "key": "raised_valve", "parent": { "collection": "beds", "key": "raised" },
+      "at": [0, 0.6, -1.6], "suggest": "valve" }
+  ],
+  "dwelling": { "position": [6, 0, 7], "rotation_deg": 0,
+                "footprint": [[6, 7], [14.7, 7], [14.7, 13.7], [6, 13.7]] },
+  "assumed": { "walls.hedge_west.height": "default" }
+}

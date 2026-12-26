@@ -73,6 +73,7 @@ quality scale** — this is a nolte-portfolio guardrail and lives outside the sc
 - A build stack, TypeScript, or Lit migration — separate concern.
 - Runtime verification on a live HA instance — `ha-integration-deployer` /
   `ha-integration-verifier`.
+- The 3D home view card — `ha/lovelace-3d-home-view` §A declares a deviation from R3's `min_rows: rows`, for that card only; the rules here stay unchanged for every other card
 
 ## Field reference (source of truth)
 

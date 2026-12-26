@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "kind": "dwelling",
+  "name": "Broken",
+  "origin": "somewhere",
+  "floors": [ { "key": "ground", "name": "Ground", "level": 0, "elevation": 0 } ],
+  "rooms": [
+    { "key": "a", "floor": "ground", "name": "A", "outline": [[0, 0], [4, 0], [4, 4], [0, 4]] },
+    { "key": "b", "floor": "ground", "name": "B", "outline": [[3, 1], [7, 1], [7, 3], [3, 3]] },
+    { "key": "c", "floor": "cellar", "name": "C", "outline": [[9, 0], [12, 0], [12, 3], [9, 3]] }
+  ],
+  "assumed": {}
+}

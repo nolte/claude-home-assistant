@@ -28,6 +28,7 @@ Quality-Scale-Marker: **Bronze** (Custom Cards sind nicht Teil der HA-Quality-Sc
 - Custom-Card-Editor-UIs (über `getConfigElement` hinaus) — adressiert hier nur als Mindest-Vorgabe, nicht als Detail-Pattern
 - HACS-Distribution für Standalone-Cards (außerhalb einer Integration) — andere Lieferachse
 - Frontend-Theming durch die Card selbst — Cards konsumieren das HA-Theme, sie definieren keins
+- Die 3D-Wohnungsansicht — `ha/lovelace-3d-home-view` §A deklariert eine Abweichung für die Regel `HTMLElement` ohne Lit, die Auto-Registrierung durch die Integration und das Integrations-Domain-Präfix der Elementnamen, nur für jene Card; die Regeln hier bleiben für jede andere Card unverändert
 
 ## Anforderungen
 

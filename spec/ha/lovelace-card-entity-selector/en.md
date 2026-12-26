@@ -26,6 +26,7 @@ Quality-scale marker: **Bronze** (custom card editors sit outside the HA quality
 - General card lifecycle (`setConfig`, `set hass`, grid options) — governed by `ha/lovelace-card-patterns`
 - Defining the entities themselves including `device_class` assignment — governed by `ha/entity-architecture`
 - `target`, `area`, `device` and `label` selectors — a separate axis, here only as an outlook (Open Questions)
+- The 3D home view card — `ha/lovelace-3d-home-view` §A declares a deviation from the rule that every entity selector filters at least by the own integration, for that card only; the rules here stay unchanged for every other card
 
 ## Requirements
 

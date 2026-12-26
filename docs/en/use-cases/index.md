@@ -41,6 +41,10 @@ Find the full, auto-generated catalog — with a description of every skill and 
 - **Specs** under `spec/` are the source of truth: `spec/ha/*` for HA-internal contracts (verified against the official HA docs), `spec/claude/*` for the skills and agents themselves. Every skill and agent is bound to its spec.
 - **`*-solution` front doors** are the recommended entry point per domain use case when more than one artifact is needed.
 
+## Partly built
+
+[From your home to an interactive 3D dashboard](3d-home-dashboard.md): an interview captures your dwelling and garden, a generator builds a 3D model from it, and a card shows that model with live entities. Interview, generator, and checker exist — start with `ha-home-solution`. The card is specified but not built, so the path ends at a checked model file for now.
+
 ## Not covered yet
 
 ESPHome custom components and Home Assistant add-ons (Docker / the s6 init system) are intended use cases, but the plugin ships **no** skills for them yet. The tagline's mention of ESPHome / add-ons describes the roadmap, not the current state.

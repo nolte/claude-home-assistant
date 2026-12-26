@@ -21,10 +21,9 @@ tasks:
       - pre-commit run --all-files
 
   test:
-    desc: Run the test suite (placeholder — no runtime tests yet)
+    desc: Run the test suite (scripts/home3d — Python standard library only)
     cmds:
-      - echo "no tests yet"
-    silent: true
+      - python3 -m unittest discover -s tests/home3d -p "test_*.py" --buffer
 
   docs:
     desc: Build the MkDocs site
