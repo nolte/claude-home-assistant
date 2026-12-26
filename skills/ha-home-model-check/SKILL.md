@@ -72,7 +72,7 @@ The checker is part of a Python standard-library package two levels above this s
 python3 <plugin root>/scripts/home3d check <file.glb> [--report <file.md>] [--json] [--no-validator]
 ```
 
-Exit 0: no checked rule failed. Exit 1: at least one checked rule failed. Exit 2: the file could not be read. The Khronos validator runs only when Node.js can resolve the npm package `gltf-validator` (through `NODE_PATH` or a global install; a `node_modules` folder in the current directory is deliberately not used, so a foreign folder cannot supply the validator); otherwise the report states "Not run … This is not a pass".
+Exit 0: no checked rule failed. Exit 1: at least one checked rule failed. Exit 2: the file could not be read. The Khronos validator runs only when Node.js can resolve the npm package `gltf-validator` (through `NODE_PATH`; the lookup starts at the checker's own folder and deliberately not at the current directory, so a folder that holds a foreign file cannot supply the validator); otherwise the report states "Not run … This is not a pass".
 
 ## Workflow
 

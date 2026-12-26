@@ -289,7 +289,8 @@ def check(path, validator="auto"):
          claimed == met and met is not None, f"claimed {claimed!r}, checked rules support {met!r}")
 
     report.update(
-        kind=kind, budget=budget, budget_limits=BUDGET, claimed=claimed, met=met,
+        kind=None if kind is None else _plain(kind, 40), budget=budget, budget_limits=BUDGET,
+        claimed=None if claimed is None else _plain(claimed, 40), met=met,
         identifiers=sum(1 for i in role for k in ("floor_id", "area_id", "entity_id") if k in ha(i)),
         validator=run_validator(path) if validator == "auto" else {"ran": False, "reason": "switched off"})
     v = report["validator"]
@@ -323,20 +324,29 @@ def run_validator(path):
     try:
         # Node.js resolves a bare module name from the working directory upwards. Checking a
         # file inside someone else's folder must not run that folder's node_modules, so the
-        # lookup starts at this package; NODE_PATH and the global folders still apply.
+        # lookup starts at this package; NODE_PATH still applies.
         out = subprocess.run([node, "-e", _NODE_SCRIPT, os.path.abspath(path)], capture_output=True,
                              text=True, timeout=120, check=False,
                              cwd=os.path.dirname(os.path.abspath(__file__)))
         result = json.loads(out.stdout.strip().splitlines()[-1])
+        if not isinstance(result, dict):
+            raise ValueError("unexpected output")
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired) as exc:
-        return {"ran": False, "reason": f"the validator could not be started ({exc})"}
+        return {"ran": False, "reason": _plain(f"the validator could not be started ({exc})")}
     if result.get("missing"):
         return {"ran": False, "reason": "the npm package 'gltf-validator' is not installed "
                 "where this checker looks for it (set NODE_PATH to the node_modules folder "
-                "that holds it; a node_modules folder in the current directory is not used)"}
+                "that holds it; the lookup starts at the checker's own folder, not at the "
+                "current directory)"}
     if "failed" in result:
-        return {"ran": False, "reason": "the validator failed: " + result["failed"]}
-    return dict(result, ran=True)
+        return {"ran": False, "reason": _plain("the validator failed: " + str(result["failed"]))}
+    # What the validator says about a file quotes that file, so it is taken over field by field.
+    try:
+        counts = {k: int(result[k]) for k in ("errors", "warnings", "infos")}
+        messages = [_plain(m) for m in list(result.get("messages") or [])[:20]]
+    except (KeyError, TypeError, ValueError):
+        return {"ran": False, "reason": "the validator returned no usable result"}
+    return dict(counts, ran=True, version=_plain(result.get("version"), 40), messages=messages)
 
 
 def render(report):
@@ -370,6 +380,6 @@ def render(report):
                          f"{v['warnings']} warning(s), {v['infos']} info(s).")
             lines += [f"- {_plain(m)}" for m in v.get("messages", [])]
         else:
-            lines.append(f"**Not run** — {v['reason']}. This is not a pass.")
+            lines.append(f"**Not run** — {_plain(v['reason'])}. This is not a pass.")
         lines.append("")
     return "\n".join(lines)

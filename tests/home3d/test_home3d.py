@@ -264,6 +264,25 @@ class GenerateAndCheckTest(unittest.TestCase):
         self.assertTrue(all(len(r["detail"]) <= 300 and "\n" not in r["detail"]
                             for r in report["rules"]))
 
+    def test_level_kind_and_validator_text_are_bounded_too(self):
+        data, _, _ = self.build("house.dwelling.json")
+        doc = glb_json(data)
+        doc["asset"]["extras"]["ha_home"]["conformance"] = "bound\n## X " + "b" * 900
+        doc["asset"]["extras"]["ha_home"]["kind"] = "home\u2028## Y " + "c" * 900
+        text = json.dumps(doc).encode()
+        text += b" " * (-len(text) % 4)
+        length = struct.unpack_from("<I", data, 12)[0]
+        rest = data[20 + length:]
+        report = checked(struct.pack("<III", 0x46546C67, 2, 20 + len(text) + len(rest)) + struct.pack(
+            "<II", len(text), 0x4E4F534A) + text + rest)
+        for field in ("kind", "claimed"):
+            self.assertLessEqual(len(report[field]), 40)
+            self.assertTrue(report[field].isprintable())
+        report["validator"] = {"ran": False, "reason": "boom\n## Heading\n" + "d" * 900}
+        lines = check.render(report).splitlines()
+        self.assertEqual([line for line in lines if line.startswith("## Heading")], [])
+        self.assertLess(max(len(line) for line in lines if "boom" in line), 400)
+
     def test_validator_is_not_loaded_from_the_working_directory(self):
         if not check.shutil.which("node"):
             self.skipTest("Node.js is not installed")
@@ -288,6 +307,34 @@ class GenerateAndCheckTest(unittest.TestCase):
                     os.environ["NODE_PATH"] = env
             self.assertFalse(os.path.exists(os.path.join(planted, "ran")))
             self.assertNotEqual(result.get("version"), "fake")
+
+    def test_validator_output_is_taken_over_field_by_field(self):
+        if not check.shutil.which("node"):
+            self.skipTest("Node.js is not installed")
+        data, _, _ = self.build("house.dwelling.json")
+        env = os.environ.get("NODE_PATH")
+        with tempfile.TemporaryDirectory() as tmp:
+            fake = os.path.join(tmp, "nm", "gltf-validator")
+            os.makedirs(fake)
+            with open(os.path.join(fake, "index.js"), "w", encoding="utf-8") as handle:
+                handle.write("exports.validateBytes = () => Promise.resolve({validatorVersion: 'v\\n## V',"
+                             "extra: 'x', issues: {numErrors: 1, numWarnings: 0, numInfos: 0,"
+                             "messages: [{code: 'C', pointer: '/n\\n## M', message: 'm'.repeat(900)}]}});")
+            path = os.path.join(tmp, "model.glb")
+            with open(path, "wb") as handle:
+                handle.write(data)
+            os.environ["NODE_PATH"] = os.path.join(tmp, "nm")
+            try:
+                result = check.run_validator(path)
+            finally:
+                if env is None:
+                    del os.environ["NODE_PATH"]
+                else:
+                    os.environ["NODE_PATH"] = env
+        self.assertEqual(sorted(result), ["errors", "infos", "messages", "ran", "version", "warnings"])
+        self.assertEqual(result["errors"], 1)
+        self.assertNotIn("\n", result["version"] + result["messages"][0])
+        self.assertLessEqual(len(result["messages"][0]), 300)
 
     def test_checker_reports_a_missing_validator_as_not_run(self):
         report = {"file": "x.glb", "ok": True, "rules": [], "budget": {}, "budget_limits": {},
