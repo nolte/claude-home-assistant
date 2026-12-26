@@ -10,7 +10,7 @@ Diese Spec definiert diesen Weg: einen **Skill**, der den Nutzer zu seiner Wohnu
 
 Pflanzen gehören bewusst dazu. Ein Nutzer, der Pflanzen in Home Assistant verwaltet — mit dem eingebauten Plant-Monitor oder mit einer Pflanzenverwaltungs-Integration wie Kamerplanter —, will jede Pflanze dort sehen, wo sie steht, samt ihrem Zustand. In der Integration von Kamerplanter sind eine Pflanze und ein Standort je ein Gerät mit mehreren Sensor-Entitäten (beobachtet in `kamerplanter-ha`, `custom_components/kamerplanter/sensor.py`: `PlantPhaseSensor`, `PlantDaysUntilWateringSensor`, `LocationActivePlantCountSensor`, gelesen am 2026-12-25); das Modell bindet eine Entität pro Pflanze und pro Beet, und die Card erreicht den Rest über das Gerät dieser Entität.
 
-Herkunft der Inhalte: Das Zielformat ist `ha/lovelace-3d-home-model`. Dass sich ein `.glb` ohne 3D-Bibliothek schreiben lässt, wurde am 2026-12-25 durch einen Versuch belegt: Ein 40-Zeilen-Python-Skript, das nur `json` und `struct` nutzt, schrieb ein Ein-Quader-Modell mit den verlangten Metadaten; three.js 0.188.0 lud es mit intakten Node-Namen und `extras`, und der Khronos-glTF-Validator (npm-Paket `gltf-validator`, 2.0.0-dev.3.10) meldete keine Fehler, Warnungen oder Hinweise (`[R3]`). Die Home-Assistant-Fakten — die Domain `plant`, Ventil- und Cover-Positionen, der unauthentifizierte `/local/`-Pfad — wurden aus der offiziellen Doku gelesen (`[R4]`–`[R6]`). Das Interview und die geometrischen Vereinfachungen sind **Design-Entscheidungen dieser Spec**; Generator und Prüfer existieren in `scripts/home3d/` und werden von `tests/home3d/` auf zwei ausgedachten Beispielen ausgeführt — einem Haus mit zwei Etagen und einem Garten —, deren Modelle den Prüfer und den Khronos-glTF-Validator bestehen (Lauf vom 2026-12-25). Es wurde kein Interview geführt und keine echte Wohnung erzeugt, die Interview-Regeln sind also durch keinen Lauf gedeckt.
+Herkunft der Inhalte: Das Zielformat ist `ha/lovelace-3d-home-model`. Dass sich ein `.glb` ohne 3D-Bibliothek schreiben lässt, wurde am 2026-12-25 durch einen Versuch belegt: Ein 40-Zeilen-Python-Skript, das nur `json` und `struct` nutzt, schrieb ein Ein-Quader-Modell mit den verlangten Metadaten; three.js 0.188.0 lud es mit intakten Node-Namen und `extras`, und der Khronos-glTF-Validator (npm-Paket `gltf-validator`, 2.0.0-dev.3.10) meldete keine Fehler, Warnungen oder Hinweise (`[R3]`). Die Home-Assistant-Fakten — die Domain `plant`, Ventil- und Cover-Positionen, der unauthentifizierte `/local/`-Pfad — wurden aus der offiziellen Doku gelesen (`[R4]`–`[R6]`). Das Interview und die geometrischen Vereinfachungen sind **Design-Entscheidungen dieser Spec**; Generator und Prüfer existieren in `scripts/home3d/` und werden von `tests/home3d/` auf zwei ausgedachten Beispielen ausgeführt — einem Haus mit zwei Etagen und einem Garten —, deren Modelle den Prüfer und den Khronos-glTF-Validator bestehen (Lauf vom 2026-12-25). Eine echte Wohnung lief am 2026-12-26: eine Dachgeschosswohnung mit sieben Räumen und Balkon, zuerst über das Interview, dann aus einem gescannten Bauplan, den der Nutzer lieferte (eine PDF-Seite, Maßstab 1:100). Das Interview legte die Räume mehrfach falsch; der Plan klärte den Grundriss, seine Beschreibung validierte, und sein Modell bestand den Prüfer und den Khronos-glTF-Validator. Gelesen hat den Plan das Modell des Skills, kein Skript. Das ist ein Lauf an einem Plan: Wie zuverlässig andere Pläne gelesen werden, ist nicht festgestellt, und kein Garten, keine Treppe und keine zweite Etage einer echten Wohnung lief.
 
 Abgrenzung: Das Format der Beschreibung gehört `ha/lovelace-3d-home-description`; der Aufbau der Ausgabedatei gehört `ha/lovelace-3d-home-model`; wie die Card sie zeigt, `ha/lovelace-3d-home-view`. Die allgemeine Interview-Methode für Anforderungen gehört der Requirements-Elicitation-Spec des Portfolios; diese Spec legt nur fest, was ein Wohnungs-Interview fragen und festhalten muss. Regeln zum Verfassen von Skills (Frontmatter, Layout, Review) gehören der Skill-Management-Spec des Portfolios.
 
@@ -24,13 +24,14 @@ Quality-Scale-Marker: Die Modellerzeugung ist **nicht Teil der HA-Quality-Scale*
 - Die Antworten des Nutzers in einer lesbaren Beschreibungsdatei halten, die das Gespräch überdauert und das Modell exakt neu erzeugt
 - Dateien erzeugen, die keine Nacharbeit brauchen: standardmäßig `structured`, `bound`, wenn der Nutzer Kennungen liefert
 - Pflanzen, Beete und Bewässerungspunkte als eigene Elemente zeigen, bindbar an die Entitäten, die sie beschreiben
+- Einem Nutzer, der einen Grundriss hat, ermöglichen, ihn zu übergeben und daraus das Modell zu bekommen, mit Fragen nur zu dem, was der Plan nicht zeigt
 - Nie eine Schätzung als Messung ausgeben: Jedes angenommene Maß ist markiert, in der Beschreibung und im Bericht
 - Die Ausgabe belegen: Jede Datei wird gegen die Modell-Spec geprüft, und was nicht geprüft wurde, wird gesagt
 
 ## Nicht-Ziele
 
 - Ein allgemeines 3D-Modellierwerkzeug oder ein Grundriss-Editor
-- Import von Grundrissen aus Bildern, PDFs, CAD- oder BIM-Dateien — eine offene Frage
+- Import von Grundrissen aus CAD- oder BIM-Dateien und das Lesen eines Plans per Bildverarbeitung — einen Plan, den der Nutzer als Bild oder PDF liefert, liest der Skill selbst (§H)
 - Fotorealismus: Texturen, detaillierte Möbel, botanische Genauigkeit
 - Gekrümmte Wände, geneigtes Gelände und Split-Level — außerhalb des ersten Beschreibungsformats
 - Direktes Lesen der Home-Assistant-Instanz des Nutzers — der Skill arbeitet mit dem, was der Nutzer liefert
@@ -59,7 +60,7 @@ Das Beschreibungsformat gehört `ha/lovelace-3d-home-description`; diese Spec sa
 
 ### C. Interview
 
-- **MUSS [MUST]** die Beschreibung über ein Interview in der Sprache des Nutzers erfassen, eine Frage nach der anderen, und die Beschreibungsdatei nach jedem bestätigten Schritt schreiben, sodass ein unterbrochenes Interview aus der Datei heraus fortgesetzt wird
+- **MUSS [MUST]** die Beschreibung über ein Interview in der Sprache des Nutzers erfassen — für Räume und Öffnungen alternativ aus einem Grundriss, den der Nutzer liefert (§H) —, eine Frage nach der anderen, und die Beschreibungsdatei nach jedem bestätigten Schritt schreiben, sodass ein unterbrochenes Interview aus der Datei heraus fortgesetzt wird
 - **MUSS [MUST]** damit beginnen, den Umfang zu klären — Wohnung, Garten oder beides, und welche Etagen —, und **MUSS [MUST]** anbieten, mit einer Etage oder einem Teil zu beginnen und später zu erweitern
 - **MUSS [MUST]** in dieser Reihenfolge fragen und überspringen, was nicht zutrifft: Bezugspunkt und Himmelsrichtung; Etagen; pro Etage die Räume mit Form, lichten Maßen und wie sie aneinandergrenzen; Höhen; pro Raum die Türen, Fenster und deren Behänge; Treppen; feste Möbel, nur wenn der Nutzer sie will; Beete und Pflanzen; Anker für Lampen, Sensoren und Bewässerung; Home-Assistant-Kennungen
 - **MUSS [MUST]** für einen Garten in dieser Reihenfolge fragen: Grundstücksumriss und Bezugsecke; wo die Wohnung darauf steht; die Zonen und ihre Oberflächen; Zäune, Hecken, Mauern und Tore; Beete, Töpfe und Pflanzen; Wasserauslässe und Sensorpositionen; Nebengebäude
@@ -112,6 +113,25 @@ Das Beschreibungsformat gehört `ha/lovelace-3d-home-description`; diese Spec sa
 - **MUSS [MUST]** das JSON Schema aus `ha/lovelace-3d-home-description` ausliefern und jede Beschreibung vor dem Erzeugen dagegen validieren
 - **MUSS [MUST]** Tests mitbringen, die Generator und Prüfer auf Beispiel-Beschreibungen ausführen — mindestens eine Wohnung mit zwei Etagen, einen Garten mit Wohnungs-Lage und eine Beschreibung, die abgelehnt werden muss
 
+### H. Start von einem Grundriss
+
+Wer einen Grundriss hat — einen Scan, ein Foto, ein PDF —, muss nicht nach dem gefragt werden, was darauf gedruckt steht. Das Lesen des Plans ersetzt die Fragen aus §C zu Räumen und Öffnungen; jede andere Regel aus §C gilt weiter.
+
+- **MUSS [MUST]** einen Grundriss, den der Nutzer als Bild oder PDF liefert, als Ausgangsmaterial annehmen, und **MUSS [MUST]** diesen Weg beim Klären des Umfangs anbieten
+- **MUSS [MUST]** den Plan selbst lesen: Der Skill sieht sich das Blatt an. Kein Skript, keine Bildverarbeitungs-Abhängigkeit und kein Netzwerkdienst ist beteiligt, und der Plan **DARF NICHT [MUST NOT]** irgendwohin gesendet werden
+- **MUSS [MUST]**, wo das Blatt mehr als eine Wohnung oder Etage zeigt, klären, welche gemeint ist — aus einer Markierung auf dem Blatt oder durch Nachfragen —, bevor Maße gelesen werden
+- **MUSS [MUST]** aus dem Plan in einem Durchgang entwerfen: die Räume mit ihren Umrissen, die Wanddicken als Abstände zwischen ihnen, Türen, Fenster und einen Balkon oder eine Terrasse, geschrieben in die Beschreibung im Format aus §B
+- **MUSS [MUST]** ein auf dem Plan gedrucktes Maß als gemessen nehmen und jeden Wert, der der Zeichnung per Maßstab entnommen ist — eine Lage, eine Tiefe ohne gedruckte Zahl —, unter `assumed` als `estimate` führen
+- **MUSS [MUST]** den Entwurf gegen die Zahlen des Plans selbst prüfen, bevor er gezeigt wird: Wo eine gedruckte Raumfläche und die Fläche des entworfenen Umrisses um mehr als 5 % abweichen oder gedruckte Maße keine gerade durchlaufende Wand ergeben, wird die Abweichung dem Nutzer genannt
+- **MUSS [MUST]** die Händigkeit des Plans erhalten: Der Entwurf darf gegenüber dem Blatt gedreht sein, nie gespiegelt, und der Skill sagt, wie er gedreht ist
+- **MUSS [MUST]** die Planzeichnung aus §C zeigen und bestätigen lassen: Die Schritte `rooms` und `openings` bleiben `open`, und die Etage bleibt aus `plans_confirmed` heraus, bis der Nutzer bestätigt
+- **MUSS [MUST]** nur nach dem fragen, was der Plan nicht zeigt — wofür ein Raum genutzt wird, wo der Plan ihn nur nummeriert, Höhen, was seit dem Zeichnen des Plans umgebaut wurde —, und dann mit den übrigen Schritten aus §C in ihrer Reihenfolge fortfahren
+- **MUSS [MUST]** benennen, was der Plan zeigt und das Beschreibungsformat nicht ausdrücken kann — zum Beispiel Dachschrägen, Außenwände unterschiedlicher Dicke, einen Schornstein —, statt es stillschweigend wegzulassen
+- **MUSS [MUST]**, wo der Plan dem widerspricht, was der Nutzer gesagt hat, den Widerspruch benennen und fragen; keine der beiden Quellen gewinnt stillschweigend
+- **DARF NICHT [MUST NOT]** Namen von Personen, eine Adresse oder eine Grundbuchangabe aus dem Plan in die Beschreibung übernehmen; `note` hält die Art des Plans, seinen Maßstab und sein Jahr fest
+- **DARF NICHT [MUST NOT]** den Plan in das Ausgabeverzeichnis kopieren, außer der Nutzer verlangt es
+- **KANN [MAY]** beide Wege verbinden: einen Plan für eine Etage und das Interview für eine andere, oder das Interview für einen Raum, den der Plan nicht abdeckt
+
 ## Akzeptanzkriterien
 
 Diese Kriterien fassen mehrere Anforderungen zusammen; jede Anforderung oben bleibt für sich normativ.
@@ -133,6 +153,8 @@ Diese Kriterien fassen mehrere Anforderungen zusammen; jede Anforderung oben ble
 - [ ] Keine Datei mit fehlgeschlagener Prüfung wird als konform übergeben (§E)
 - [ ] Die Übergabe nennt Dateien, Stufen, ungeprüfte Regeln, angenommene Maße, die `/local/`-Warnung, wo sie gilt, und ob eine Card verfügbar ist (§F)
 - [ ] Generator und Prüfer laufen von einer Kommandozeile ohne den Skill, ein Beschreibungs-Schema existiert, und die Beispiel-Beschreibungen sind durch Tests abgedeckt (§G)
+- [ ] Ein gelieferter Grundriss wird vom Skill ohne Skript, Dienst oder Upload gelesen; gedruckte Maße gelten als gemessen und per Maßstab entnommene Werte als `estimate`; der Entwurf wird nie gespiegelt, gegen die gedruckten Zahlen des Plans geprüft und als Planzeichnung bestätigt, bevor ein `.glb` erzeugt wird (§H)
+- [ ] Aus einem Plan fragt der Skill nur, was der Plan nicht zeigt, benennt, was das Format nicht ausdrücken kann und was dem Nutzer widerspricht, und übernimmt keine personenbezogenen Daten vom Blatt (§H)
 - [ ] Quality-Scale-Marker: nicht Teil der HA-Quality-Scale
 
 ## Referenzen
@@ -152,10 +174,11 @@ Diese Kriterien fassen mehrere Anforderungen zusammen; jede Anforderung oben ble
 
 ## Offene Fragen
 
-- **Nicht gegen eine reale Wohnung getestet**: Es wurde kein Interview geführt und keine Beschreibung einer realen Wohnung erzeugt; die offenen Punkte des Formats selbst werden in `ha/lovelace-3d-home-description` geführt.
+- **Nur eine reale Wohnung**: Eine Wohnung lief, per Interview und aus einem Plan (Kontext). Ein Garten, eine Treppe und eine Wohnung mit mehreren Etagen liefen nie an einem realen Fall; die offenen Punkte des Formats selbst werden in `ha/lovelace-3d-home-description` geführt.
 - **Vorschau ohne die Card**: §F will einen Weg, das Ergebnis ohne Home Assistant anzusehen. Ob das eine kleine eigenständige Viewer-Seite im Skill ist, ein vorhandener Viewer, auf den der Nutzer verwiesen wird, oder nur die Planzeichnung, wurde nicht entschieden.
 - **Lesen von Home-Assistant-Daten**: Kennungen kommen vom Nutzer. Ob der Skill sie aus einem Export oder über eine verfügbare Home-Assistant-Verbindung lesen darf und wie das zur Regel passt, die Instanz nicht anzufassen, ist unentschieden.
-- **Import**: Von einem vorhandenen Grundriss auszugehen — einem Bild, einem PDF, einer CAD-Datei — würde das Interview erheblich verkürzen. Nicht untersucht.
+- **Zuverlässigkeit des Planlesens**: §H beruht auf einem gescannten Plan. Wie oft ein Maß falsch gelesen wird und wie es einer Handskizze oder einem schräg aufgenommenen Foto ergeht, ist unbekannt und wäre durch das Lesen von Plänen zu klären, deren Wohnungen vermessen sind. Die Schwelle von 5 % für Flächen ist eine Festlegung dieser Spec; gedruckte Flächen älterer Pläne enthalten Abzüge — Putz, Dachschrägen, ein nur anteilig gezählter Balkon —, die sie ohne jeden Lesefehler überschreiten.
+- **CAD- und BIM-Import**: Das Lesen eines Plans aus einer CAD- oder BIM-Datei wurde nicht untersucht.
 - **Erscheinung von Pflanzen über die Zeit**: Eine Pflanze wird in einer Größe erzeugt. Neuerzeugung, während Pflanzen wachsen, ist möglich, aber manuell; eine Bindung an Wachstumsphasen wird in `ha/lovelace-3d-home-model` geführt.
 - **Laufzeit der Skripte**: Die Skripte in `scripts/home3d/` sind in Python auf dessen Standardbibliothek geschrieben — worauf die Wahl von JSON für die Beschreibung beruht —, und ihre Tests in `tests/home3d/` laufen über `task test`. Sie liefen unter Python 3.13, 3.14 und 3.15; die Mindestversion darunter ist nicht festgestellt und wäre es, wenn die Tests auf älteren Interpretern liefen.
 - **Plugin-Zuordnung**: Welches Plugin des geplanten Drei-Plugin-Splits den Skill trägt — er dient Endanwendern, baut aber auf den Dashboard-Specs auf —, ist unentschieden.

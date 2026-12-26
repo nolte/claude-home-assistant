@@ -4,7 +4,7 @@ Status: draft
 
 ## Kontext
 
-Ein 3D-Wohnungsmodell wird aus einer Beschreibungsdatei erzeugt (`ha/lovelace-3d-home-description`). Diese Datei schreibt niemand von Hand: Sie enthält Raumumrisse als Koordinaten, wandbezogene Abstände und Buchführung über angenommene Werte. `ha/lovelace-3d-home-model-generation` §C spezifiziert ein Interview, das sie erzeugt; dieser Skill ist dieses Interview. Er wurde am 2026-12-25 entworfen und ist in keiner echten Sitzung gelaufen.
+Ein 3D-Wohnungsmodell wird aus einer Beschreibungsdatei erzeugt (`ha/lovelace-3d-home-description`). Diese Datei schreibt niemand von Hand: Sie enthält Raumumrisse als Koordinaten, wandbezogene Abstände und Buchführung über angenommene Werte. `ha/lovelace-3d-home-model-generation` §C spezifiziert ein Interview, das sie erzeugt; dieser Skill ist dieses Interview, und §H jener Spec lässt ihn von einem Grundriss ausgehen, den der Nutzer liefert. Er wurde am 2026-12-25 entworfen. Sein Vorgehen wurde am 2026-12-26 einmal in einer Arbeitssitzung für eine echte Wohnung befolgt, per Interview und aus einem Plan; als geladener Plugin-Skill lief er nicht.
 
 ## Scope
 
@@ -21,7 +21,7 @@ Eine Beschreibung — eine Wohnung oder ein Garten — pro Lauf: angelegt, erwei
 
 - Ein `.glb` erzeugen oder prüfen — `ha-home-model-generate`, `ha-home-model-check`
 - Zwischen Wohnung, Garten oder beidem entscheiden — `ha-home-solution`
-- Eine Home-Assistant-Instanz lesen oder einen Plan aus Bild, PDF oder CAD-Datei importieren
+- Eine Home-Assistant-Instanz lesen oder einen Plan aus einer CAD- oder BIM-Datei importieren
 
 ## Anforderungen
 
@@ -44,6 +44,14 @@ Eine Beschreibung — eine Wohnung oder ein Garten — pro Lauf: angelegt, erwei
 - **MUSS [MUST]** nach jeder Etage den Plan mit `plan` zeichnen, ihn bestätigen lassen und die Etage erst dann in `progress.plans_confirmed` führen; eine spätere Änderung an Raum, Wand oder Öffnung dieser Etage entfernt sie wieder
 - **MUSS [MUST]** `floor_id`, `area_id` und `entity_id` zuletzt und als optional erfragen, nach dem Hinweis, dass eine Datei mit ihnen verrät, welche Entitäten existieren, und dass Dateien unter `/local/` ohne Authentifizierung ausgeliefert werden; er **DARF** einen Identifier **NICHT [MUST NOT]** raten
 
+### Grundriss
+
+- **MUSS [MUST]** beim Klären des Umfangs anbieten, von einem Grundriss auszugehen, den der Nutzer als Bild oder PDF liefert, und `ha/lovelace-3d-home-model-generation` §H folgen, wenn der Nutzer das tut
+- **MUSS [MUST]** den Plan selbst lesen, ohne Skript oder Dienst, und **DARF** ihn **NICHT [MUST NOT]** irgendwohin senden oder ungefragt in das Zielverzeichnis kopieren
+- **MUSS [MUST]** Räume und Öffnungen aus dem Plan in einem Durchgang entwerfen, gedruckte Maße als gemessen nehmen, per Maßstab entnommene Werte unter `assumed` als `estimate` führen und den Plan nie spiegeln
+- **MUSS [MUST]** Abweichungen gegen die gedruckten Zahlen des Plans, das vom Format nicht Ausdrückbare und Widersprüche zu den Angaben des Nutzers benennen und `rooms` und `openings` offen lassen, bis der Nutzer die Planzeichnung bestätigt
+- **DARF NICHT [MUST NOT]** Namen von Personen oder eine Adresse aus dem Plan in die Beschreibung übernehmen
+
 ### Bericht
 
 - **MUSS [MUST]** den Dateipfad, die angenommenen Werte und ob die Datei Identifier trägt benennen und auf `ha-home-model-generate` verweisen
@@ -60,10 +68,11 @@ Eine Beschreibung — eine Wohnung oder ein Garten — pro Lauf: angelegt, erwei
 - [ ] Jeder per Standard gesetzte oder geschätzte Wert steht unter `assumed`
 - [ ] Die Datei validiert nach jedem Schritt ab `floors`
 - [ ] Keine Etage steht in `plans_confirmed`, ohne dass der Nutzer ihre Zeichnung bestätigt hat
+- [ ] Aus einem gelieferten Grundriss werden Räume und Öffnungen entworfen, ohne nach ihnen zu fragen, per Maßstab entnommene Werte stehen als `estimate`, und nichts wird erzeugt, bevor der Nutzer die Planzeichnung bestätigt
 - [ ] Identifier werden zuletzt erfragt, nach dem `/local/`-Hinweis, und keiner wird geraten
 - [ ] Ein erneuter Aufruf mit der Datei setzt beim ersten offenen Schritt fort
 
 ## Offene Fragen
 
-- **Nie gelaufen**: Es wurde kein echtes Interview geführt; wie viele Fragen eine typische Wohnung braucht und wo Nutzer aufgeben, ist unbekannt und wäre durch einen Lauf an einer echten Wohnung zu klären.
+- **Einmal gelaufen, nicht als geladener Skill**: Eine echte Wohnung wurde erfasst, indem dieses Vorgehen in einer Arbeitssitzung befolgt wurde; das Interview legte Räume mehrfach falsch, bis ein Plan sie klärte. Wie viele Fragen eine typische Wohnung braucht, wo Nutzer aufgeben und wie sich der Skill verhält, wenn er aus dem Plugin geladen wird, ist unbekannt und wäre durch Läufe als Skill an weiteren Wohnungen zu klären.
 - **Resume-Datensatz**: Der Skill hält seinen Zustand in der Beschreibungsdatei und schreibt keinen `.resume/`-Datensatz. Ob das den geerbten Kontrakt `claude/resumable-work` erfüllt, wurde nicht gegen jene Spec geprüft.

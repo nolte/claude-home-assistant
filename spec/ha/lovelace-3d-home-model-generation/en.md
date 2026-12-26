@@ -10,7 +10,7 @@ This spec defines that way: a **skill** that interviews the user about their dwe
 
 Plants are part of the picture on purpose. A user who manages plants in Home Assistant — with the built-in plant monitor or with a plant-management integration such as Kamerplanter — wants to see each plant where it stands, with its state. In Kamerplanter's integration a plant and a growing location are each a device with several sensor entities (observed in `kamerplanter-ha`, `custom_components/kamerplanter/sensor.py`: `PlantPhaseSensor`, `PlantDaysUntilWateringSensor`, `LocationActivePlantCountSensor`, read 2026-12-25); the model binds one entity per plant and per bed, and the card reaches the rest through that entity's device.
 
-Where the content comes from: the target format is `ha/lovelace-3d-home-model`. That a `.glb` can be written without a 3D library was established by a trial on 2026-12-25: a 40-line Python script using only `json` and `struct` wrote a one-box model with the required metadata; three.js 0.188.0 loaded it with node names and `extras` intact, and the Khronos glTF Validator (npm package `gltf-validator`, 2.0.0-dev.3.10) reported no errors, warnings, or infos (`[R3]`). The Home Assistant facts — the `plant` domain, valve and cover positions, the unauthenticated `/local/` path — were read from the official docs (`[R4]`–`[R6]`). The interview and the geometry simplifications are **design decisions of this spec**; generator and checker exist in `scripts/home3d/` and are run by `tests/home3d/` on two made-up examples — a house with two floors and a garden —, whose models pass the checker and the Khronos glTF Validator (run 2026-12-25). No interview was held and no real dwelling was generated, so the interview rules are backed by no run at all.
+Where the content comes from: the target format is `ha/lovelace-3d-home-model`. That a `.glb` can be written without a 3D library was established by a trial on 2026-12-25: a 40-line Python script using only `json` and `struct` wrote a one-box model with the required metadata; three.js 0.188.0 loaded it with node names and `extras` intact, and the Khronos glTF Validator (npm package `gltf-validator`, 2.0.0-dev.3.10) reported no errors, warnings, or infos (`[R3]`). The Home Assistant facts — the `plant` domain, valve and cover positions, the unauthenticated `/local/` path — were read from the official docs (`[R4]`–`[R6]`). The interview and the geometry simplifications are **design decisions of this spec**; generator and checker exist in `scripts/home3d/` and are run by `tests/home3d/` on two made-up examples — a house with two floors and a garden —, whose models pass the checker and the Khronos glTF Validator (run 2026-12-25). One real dwelling was run on 2026-12-26: an attic flat of seven rooms and a balcony, first through the interview, then from a scanned building plan the user supplied (one PDF page, scale 1:100). The interview placed the rooms wrongly several times; the plan settled the layout, its description validated, and its model passed the checker and the Khronos glTF Validator. The plan was read by the skill's model, not by a script. That is one run on one plan: how reliably other plans are read is not established, and no garden, no stair, and no second floor of a real dwelling was run.
 
 Boundaries: the format of the description belongs to `ha/lovelace-3d-home-description`; the structure of the output file belongs to `ha/lovelace-3d-home-model`; how the card shows it to `ha/lovelace-3d-home-view`. The general interview method for requirements belongs to the portfolio's requirements-elicitation spec; this spec fixes only what a dwelling interview must ask and record. Skill authoring rules (frontmatter, layout, review) belong to the portfolio's skill-management spec.
 
@@ -24,13 +24,14 @@ Quality scale marker: model generation is **not part of the HA quality scale**.
 - Keep the user's answers in a readable description file that survives the conversation and regenerates the model exactly
 - Produce files that need no rework: `structured` by default, `bound` when the user provides identifiers
 - Show plants, beds, and irrigation points as elements of their own, bindable to the entities that describe them
+- Let a user who holds a floor plan hand it over and get the model from it, with questions only about what the plan does not show
 - Never present a guess as a measurement: every assumed dimension is marked, in the description and in the report
 - Prove the output: each file is checked against the model spec, and what was not checked is said
 
 ## Non-Goals
 
 - A general 3D modelling tool or a floor-plan editor
-- Importing floor plans from images, PDFs, CAD, or BIM files — an open question
+- Importing floor plans from CAD or BIM files, and reading a plan by image processing — a plan the user supplies as an image or PDF is read by the skill itself (§H)
 - Photorealism: textures, detailed furniture, botanical accuracy
 - Curved walls, sloped terrain, and split levels — outside the first description format
 - Reading the user's Home Assistant instance directly — the skill works from what the user provides
@@ -59,7 +60,7 @@ The description format is owned by `ha/lovelace-3d-home-description`; this spec 
 
 ### C. Interview
 
-- **MUST** capture the description through an interview in the user's language, one question at a time, and write the description file after every confirmed step so an interrupted interview resumes from the file
+- **MUST** capture the description through an interview in the user's language — for rooms and openings alternatively from a floor plan the user supplies (§H) —, one question at a time, and write the description file after every confirmed step so an interrupted interview resumes from the file
 - **MUST** start by settling scope — dwelling, garden, or both, and which floors — and **MUST** offer to begin with one floor or one part and extend later
 - **MUST** ask in this order, skipping what does not apply: reference point and compass direction; floors; per floor the rooms with shape, clear dimensions, and how they adjoin; heights; per room the doors, windows, and their blinds; stairs; fixed furniture, only if the user wants it; beds and plants; anchors for lamps, sensors, and irrigation; Home Assistant identifiers
 - **MUST**, for a garden, ask in this order: plot outline and reference corner; where the dwelling stands on it; the zones and their surfaces; fences, hedges, walls, and gates; beds, pots, and plants; water outlets and sensor positions; outbuildings
@@ -112,6 +113,25 @@ The description format is owned by `ha/lovelace-3d-home-description`; this spec 
 - **MUST** ship the JSON Schema of `ha/lovelace-3d-home-description` and validate every description against it before generating
 - **MUST** carry tests that run generator and checker on example descriptions — at least one dwelling with two floors, one garden with a dwelling pose, and one description that must be rejected
 
+### H. Starting from a floor plan
+
+A user who holds a floor plan — a scan, a photo, a PDF — need not be asked for what is printed on it. Reading the plan replaces the room and opening questions of §C; every other rule of §C stays in force.
+
+- **MUST** accept a floor plan the user supplies as an image or a PDF as the starting material, and **MUST** offer this path when settling scope
+- **MUST** read the plan itself: the skill looks at the sheet. No script, no image-processing dependency, and no network service takes part, and the plan **MUST NOT** be sent anywhere
+- **MUST**, where the sheet shows more than one dwelling or floor, establish which one is meant — from a marking on the sheet or by asking — before reading dimensions
+- **MUST** draft from the plan in one pass: the rooms with their outlines, the wall thicknesses as the gaps between them, doors, windows, and a balcony or terrace, written into the description in the format of §B
+- **MUST** take a dimension printed on the plan as measured, and list every value taken from the drawing by scale — a position, a depth without a printed figure — under `assumed` as `estimate`
+- **MUST** check the draft against the plan's own figures before showing it: where a printed room area and the area of the drafted outline differ by more than 5 %, or printed dimensions do not add up to a wall that runs straight, the difference is named to the user
+- **MUST** keep the plan's handedness: the draft may be turned against the sheet, never mirrored, and the skill says how it is turned
+- **MUST** show the plan drawing of §C and have it confirmed: the steps `rooms` and `openings` stay `open`, and the floor stays out of `plans_confirmed`, until the user confirms
+- **MUST** ask only for what the plan does not show — what a room is used as where the plan only numbers it, heights, what was rebuilt since the plan was drawn — and then continue with the remaining steps of §C in their order
+- **MUST** name what the plan shows and the description format cannot express — for example sloped ceilings, exterior walls of differing thickness, a chimney — instead of dropping it silently
+- **MUST**, where the plan contradicts what the user said, name the contradiction and ask; neither source wins silently
+- **MUST NOT** copy names of persons, an address, or a land-register reference from the plan into the description; `note` records the kind of plan, its scale, and its year
+- **MUST NOT** copy the plan into the output directory unless the user asks for it
+- **MAY** combine both paths: a plan for one floor and the interview for another, or the interview for a room the plan does not cover
+
 ## Acceptance Criteria
 
 These criteria roll several requirements together; every requirement above stays normative on its own.
@@ -133,6 +153,8 @@ These criteria roll several requirements together; every requirement above stays
 - [ ] No file with a failed check is handed over as conforming (§E)
 - [ ] The handover names files, levels, unchecked rules, assumed dimensions, the `/local/` warning where it applies, and whether a card is available (§F)
 - [ ] Generator and checker run from a command line without the skill, a description schema exists, and the example descriptions are covered by tests (§G)
+- [ ] A supplied floor plan is read by the skill without script, service, or upload; printed dimensions count as measured and scaled values as `estimate`; the draft is never mirrored, is checked against the plan's printed figures, and is confirmed as a plan drawing before a `.glb` is generated (§H)
+- [ ] From a plan the skill asks only what the plan does not show, names what the format cannot express and what contradicts the user, and copies no personal data from the sheet (§H)
 - [ ] Quality scale marker: not part of the HA quality scale
 
 ## References
@@ -152,10 +174,11 @@ These criteria roll several requirements together; every requirement above stays
 
 ## Open Questions
 
-- **Untested against a real dwelling**: No interview was held and no description of a real dwelling was generated; the open points of the format itself are tracked in `ha/lovelace-3d-home-description`.
+- **One real dwelling only**: One flat was run, by interview and from a plan (Context). A garden, a stair, and a dwelling of several floors were never run on a real case; the open points of the format itself are tracked in `ha/lovelace-3d-home-description`.
 - **Preview without the card**: §F wants a way to look at the result without Home Assistant. Whether that is a small standalone viewer page shipped with the skill, an existing viewer the user is pointed to, or only the plan drawing was not decided.
 - **Reading Home Assistant data**: Identifiers come from the user. Whether the skill may read them from an export or through an available Home Assistant connection, and how that fits the rule of not touching the instance, is undecided.
-- **Import**: Starting from an existing floor plan — an image, a PDF, a CAD file — would shorten the interview considerably. Not investigated.
+- **Reliability of plan reading**: §H rests on one scanned plan. How often a dimension is misread, and how a hand sketch or a photo taken at an angle fares, is unknown and would be established by reading plans of dwellings whose measurements are known. The 5 % threshold for areas is a choice of this spec; printed areas of older plans carry deductions — plaster, sloped ceilings, a balcony counted in part — that exceed it without any reading error.
+- **CAD and BIM import**: Reading a plan from a CAD or BIM file was not investigated.
 - **Plant appearance over time**: A plant is generated at one size. Regenerating as plants grow is possible but manual; a binding to growth phases is tracked in `ha/lovelace-3d-home-model`.
 - **Runtime of the scripts**: The scripts in `scripts/home3d/` are written in Python on its standard library — on which the choice of JSON for the description rests — and their tests in `tests/home3d/` run through `task test`. They were run on Python 3.13, 3.14, and 3.15; the minimum version below that is not established, and would be by running the tests on older interpreters.
 - **Plugin placement**: Which plugin of the planned three-plugin split carries the skill — it serves end users, but builds on the dashboard specs — is undecided.

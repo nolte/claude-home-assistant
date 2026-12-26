@@ -77,6 +77,8 @@ Die Reihenfolge für eine Wohnung:
 
 Für einen Garten fragt der Skill nach dem Grundstück und seiner Bezugsecke, wo das Haus darauf steht, den Zonen (Rasen, Terrasse, Beete, Einfahrt, Teich), Zäunen, Hecken und Toren, dann nach Beeten und Pflanzen, Wasserauslässen und Nebengebäuden.
 
+**Wenn Du einen Grundriss hast**, übergib stattdessen ihn: einen Scan, ein Foto oder ein PDF. Der Skill liest daraus die Räume, ihre gedruckten Maße, Wanddicken, Türen und Fenster, entwirft die Beschreibung in einem Durchgang und zeigt Dir die Planzeichnung zum Bestätigen. Danach fragt er nur, was der Plan nicht zeigt — wofür jeder Raum genutzt wird, Raumhöhen, was seither umgebaut wurde. Gedruckte Maße gelten als gemessen; alles, was per Maßstab aus der Zeichnung abgegriffen ist, wird als angenommen markiert. Der Plan bleibt auf Deinem Rechner, und Namen oder Adressen, die darauf stehen, werden nicht übernommen. Was das Format noch nicht ausdrücken kann, etwa Dachschrägen, wird benannt statt weggelassen. Dieser Weg wurde bisher an einem gescannten Bauplan erprobt; prüfe die Zeichnung sorgfältig.
+
 Drei Regeln schützen Dich im Interview:
 
 - **Keine erfundenen Zahlen.** Kennst Du ein Maß nicht, nimmt der Skill einen Standardwert oder Deine Schätzung und markiert den Wert als angenommen. Er gibt nie eine Schätzung als Messung aus.

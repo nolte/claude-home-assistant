@@ -77,6 +77,8 @@ The order for a dwelling:
 
 For a garden the skill asks for the plot and its reference corner, where the house stands on it, the zones (lawn, terrace, beds, driveway, pond), fences, hedges, and gates, then beds and plants, water outlets, and outbuildings.
 
+**If you have a floor plan**, hand it over instead: a scan, a photo, or a PDF. The skill reads the rooms, their printed dimensions, wall thicknesses, doors, and windows from it, drafts the description in one pass, and shows you the plan drawing to confirm. It then asks only what the plan does not show — what each room is used as, ceiling heights, what was rebuilt since. Printed dimensions count as measured; anything read off the drawing by scale is marked as assumed. The plan stays on your machine, and no names or addresses printed on it are copied. What the format cannot express yet, such as sloped ceilings, is named, not dropped. This path was tried on one scanned building plan so far; check the drawing carefully.
+
 Three rules protect you during the interview:
 
 - **No invented numbers.** If you do not know a dimension, the skill uses a default or your estimate and marks the value as assumed. It never presents a guess as a measurement.
