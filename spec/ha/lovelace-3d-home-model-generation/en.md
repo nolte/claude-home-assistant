@@ -145,6 +145,7 @@ These criteria roll several requirements together; every requirement above stays
 - [R5] Home Assistant Developer Docs — Valve entity and Cover entity (positions: 0 closed, 100 open) (P): <https://developers.home-assistant.io/docs/core/entity/valve/>, <https://developers.home-assistant.io/docs/core/entity/cover/>
 - [R6] Home Assistant — HTTP integration, "Hosting files" (`/local/` without authentication) (P): <https://www.home-assistant.io/integrations/http/>
 - `ha/lovelace-3d-home-description`
+- `ha/lovelace-3d-home-devices`
 - `ha/lovelace-3d-home-model`
 - `ha/lovelace-3d-home-view`
 - `ha/upstream-docs-verification`
