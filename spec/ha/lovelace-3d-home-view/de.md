@@ -104,9 +104,11 @@ Quality-Scale-Marker: Lovelace-Cards sind **nicht Teil der HA-Quality-Scale** �
 - **MUSS [MUST]** zusätzlich zum freien Kreisen die Rotation in Viertelumdrehungen als explizites Bedienelement anbieten, sodass die vier klassischen Puppenhaus-Ansichten eine Aktion entfernt sind
 - **MUSS [MUST]** einen Etagen-Umschalter anbieten, wenn mehr als eine Etage gebunden ist: Die Auswahl einer Etage zeigt sie und alles darunter und blendet jedes Stockwerk darüber aus
 - **MUSS [MUST]** die Etagen aller geladenen Dateien in einer Reihenfolge nach `level` ordnen und Etagen gleichen Levels zusammen zeigen, sodass das Gelände eines Gartens mit dem Erdgeschoss der Wohnung erscheint
-- **MUSS [MUST]** drei Wandmodi anbieten: **Wände oben** (volle Höhe), **Schnitt** (Wände zwischen Kamera und Innenraum abgesenkt, die übrigen erhalten) und **Wände unten** (alle Wände auf einen niedrigen Umriss abgesenkt)
+- **MUSS [MUST]** fünf Wandmodi anbieten: **Wände oben** (volle Höhe), **Schnitt** (Wände zwischen Kamera und Innenraum abgesenkt, die übrigen erhalten), **Wände halb** (jede Wand auf halbe Höhe abgesenkt), **Wände transparent** (jede Wand am Sockel massiv und darüber durchscheinend) und **Wände unten** (alle Wände auf einen niedrigen Umriss abgesenkt)
 - **MUSS [MUST]** eine Wand absenken, indem sie samt allem, was an ihr hängt, auf einer Höhe **abgeschnitten** wird (Clipping), und **DARF NICHT [MUST NOT]** sie durch Skalierung absenken — Skalierung würde die an der Wand hängenden Türen, Fenster und Platzierungen verzerren
 - **MUSS [MUST]** den Schnitt neu berechnen, wenn die Kamera rotiert, damit der Innenraum von jeder Seite sichtbar bleibt
+- **MUSS [MUST]** in „Wände halb" jede Wand der gewählten Etage auf die Hälfte der `height` dieser Etage absenken, Innen- wie Außenwände und unabhängig von der Kamera — der Modus soll einen freien Einblick in alle Räume zugleich geben, während die Wände weiterhin als Wände lesbar und Türen und Fenster erkennbar bleiben; eine Platzierung, die oberhalb der Schnittkante verankert ist, **MUSS [MUST]** an ihrer Position sichtbar bleiben
+- **MUSS [MUST]** in „Wände transparent" jede Wand der gewählten Etage in zwei Teilen zeichnen, geteilt auf einer Sockelhöhe von 0,50 m über dem Boden: darunter deckend, sodass der Grundriss als massive Wände lesbar ist, und darüber bis zur vollen Höhe durchscheinend, sodass die Räume dahinter sichtbar bleiben, während Türen, Fenster und Wandhöhen erkennbar bleiben; was an der Wand hängt, wird auf derselben Höhe geteilt, und der durchscheinende Teil **DARF NICHT [MUST NOT]** eine Platzierung verdecken oder einen Tap auf eine dahinterliegende blockieren
 - **MUSS [MUST]** Decken und Dächer der gewählten Etage in jedem Wandmodus außer „Wände oben" ausblenden
 - **SOLLTE [SHOULD]** standardmäßig den Schnitt und eine Schrägansicht von oben verwenden — das ist die Darstellung, die das Ziel „Puppenhaus" beschreibt
 - **MUSS [MUST]** die Konfiguration Kamera-Presets benennen lassen — Ausrichtung, Distanz, Ziel, Etage und Wandmodus (§N `views`) — und eines als Startansicht wählen lassen; ohne Preset berechnet die Card eine Übersicht, die das ganze Modell einfasst
@@ -277,7 +279,7 @@ Der Stack ist vor allem nach einer Eigenschaft gewählt: Die Card muss sich wie 
 - **MUSS [MUST]** three.js und seine Addons als ES-Module importieren (`three`, `three/addons/…`), damit der Bundler nur einschließt, was die Card nutzt [R12]
 - **MUSS [MUST]** three.js auf eine exakte Version pinnen: Es veröffentlicht `0.x`-Releases (0.188.0 am 2026-12-25 [R12]), ein Versionsbereich gibt also kein Kompatibilitätsversprechen; Updates laufen über den Dependency-Bot und die Akzeptanzkriterien
 - **MUSS [MUST]** das Modell mit `GLTFLoader` laden und die Kamera mit `OrbitControls` steuern und dessen Winkel- und Distanzgrenzen konfigurieren, um die Begrenzungen aus §C umzusetzen, statt eines von beiden neu zu implementieren
-- **MUSS [MUST]** das Absenken der Wände mit Clipping-Planes auf den Materialien der Wand umsetzen (§C) [R12]
+- **MUSS [MUST]** das Absenken der Wände mit Clipping-Planes auf den Materialien der Wand umsetzen (§C) [R12] und die Teilung von „Wände transparent" als zwei Zeichenvorgänge derselben Geometrie — einen deckenden, oberhalb der Sockelhöhe abgeschnitten, und einen durchscheinenden, unterhalb abgeschnitten und ohne Tiefenschreiben; das verdoppelt die Draw-Calls der Wände, solange der Modus aktiv ist, und zählt gegen das Budget aus §I
 - **MUSS [MUST]** Marker und Labels mit `CSS2DRenderer` oder einer gleichwertigen Projektion des Ankers auf Bildschirmkoordinaten positionieren — das DOM-Element ist der Marker; die Szene hält nur seinen Anker
 - **MUSS [MUST]** das bedarfsgesteuerte Rendern aus §F umsetzen, indem der Renderer aufgerufen wird, wenn sich etwas geändert hat, und **DARF NICHT [MUST NOT]** eine dauerhafte Animationsschleife installieren
 - **MUSS [MUST]** die Wiederherstellung nach Kontextverlust aus §H über die Events `webglcontextlost` und `webglcontextrestored` des Canvas umsetzen
@@ -363,7 +365,7 @@ Die folgenden Schlüssel sind normativ. Ein hier nicht aufgeführter Schlüssel 
 | Schlüssel | Typ | Default | Bedeutung |
 | --- | --- | --- | --- |
 | `floor` | Node-Name | oberste Etage | Gewählte Etage |
-| `walls` | `up` \| `cutaway` \| `down` | `cutaway` | Wandmodus |
+| `walls` | `up` \| `cutaway` \| `half` \| `transparent` \| `down` | `cutaway` | Wandmodus |
 | `azimuth`, `elevation` | Zahl (Grad) | `45`, `50` | Richtung, aus der die Kamera blickt |
 | `distance` | Zahl (Meter) | passt zum Modell | Abstand zum Ziel |
 | `target` | `[x, y, z]` (Meter, Bezugssystem `home`) | Modellmitte | Punkt, um den die Kamera kreist |
@@ -445,7 +447,7 @@ Diese Kriterien fassen mehrere Anforderungen zusammen; jede Anforderung oben ble
 - [ ] Ein Pflanzen- oder Beet-Node mit `entity_id` ergibt eine implizite Platzierung in der Ebene `plants` (§D, §M)
 - [ ] Die Kamera kreist, zoomt und schwenkt innerhalb von Grenzen und dreht in Viertelumdrehungen (§C)
 - [ ] Die Etagen-Umschaltung blendet die Stockwerke über der gewählten Etage samt ihrer Platzierungen aus (§C, §D)
-- [ ] Die drei Wandmodi existieren, der Schnitt folgt der Kamera, und Wände werden per Clipping abgesenkt, ohne ihre Türen und Fenster zu verzerren (§C)
+- [ ] Die fünf Wandmodi existieren, der Schnitt folgt der Kamera, „Wände halb" senkt jede Wand der gewählten Etage auf die halbe Etagenhöhe ab, wobei Platzierungen oberhalb der Schnittkante sichtbar bleiben, „Wände transparent" zeigt jede Wand bis 0,50 m deckend und darüber durchscheinend, ohne Platzierungen zu verdecken oder zu blockieren, und Wände werden per Clipping abgesenkt, ohne ihre Türen und Fenster zu verzerren (§C)
 - [ ] Kamera-Presets, die berechnete Übersicht und „Ansicht zurücksetzen" funktionieren wie konfiguriert (§C)
 - [ ] Eine Platzierung lässt sich an einem beliebigen Punkt im Raum verankern — auf einer Oberfläche oder frei im Raum — ohne Raster- oder Slot-Beschränkung (§D)
 - [ ] Eine Platzierung behält ihren physischen Ort, nachdem die Kamera sich bewegt hat und nach einem Neuexport mit unveränderten Node-Namen und Node-Bezugssystemen (§D)

@@ -104,9 +104,11 @@ Quality scale marker: Lovelace cards are **not part of the HA quality scale** �
 - **MUST** offer rotation in quarter-turn steps as an explicit control in addition to free orbiting, so the four classic dollhouse views are one action away
 - **MUST** offer a floor switcher when more than one floor is bound: selecting a floor shows it and everything below, and hides every storey above
 - **MUST** order the floors of all loaded files in one sequence by `level` and show floors of equal level together, so a garden's ground appears with the dwelling's ground floor
-- **MUST** offer three wall modes: **walls up** (full height), **cutaway** (walls between camera and interior lowered, the others kept), and **walls down** (all walls lowered to a low outline)
+- **MUST** offer five wall modes: **walls up** (full height), **cutaway** (walls between camera and interior lowered, the others kept), **walls half** (every wall lowered to half height), **walls transparent** (every wall solid at its base and see-through above it), and **walls down** (all walls lowered to a low outline)
 - **MUST** lower a wall by **clipping** it at a height, together with everything that hangs on it, and **MUST NOT** lower it by scaling — scaling would distort the doors, windows, and placements attached to the wall
 - **MUST** recompute the cutaway when the camera rotates, so the interior stays visible from every side
+- **MUST** lower every wall of the selected floor in walls half to half of that floor's `height`, interior and exterior walls alike and independent of the camera — the mode exists to give a clear view into every room at once while the walls still read as walls and doors and windows stay recognisable; a placement anchored above the cut **MUST** stay visible at its position
+- **MUST** draw every wall of the selected floor in walls transparent in two parts split at a base height of 0.50 m above the floor: opaque below, so the floor plan reads as solid walls, and translucent above up to full height, so the rooms behind stay visible while doors, windows, and wall heights remain recognisable; what hangs on the wall is split at the same height, and the translucent part **MUST NOT** hide a placement or block a tap on one behind it
 - **MUST** hide ceilings and roofs of the selected floor in every wall mode other than walls up
 - **SHOULD** default to cutaway and to an oblique view from above, which is the presentation the "dollhouse" goal describes
 - **MUST** let the configuration name camera presets — orientation, distance, target, floor, and wall mode (§N `views`) — and select one as the initial view; without a preset the card computes an overview that frames the whole model
@@ -277,7 +279,7 @@ The stack is chosen for one property above all: the card must behave like a part
 - **MUST** import three.js and its addons as ES modules (`three`, `three/addons/…`) so the bundler includes only what the card uses [R12]
 - **MUST** pin three.js to an exact version: it publishes `0.x` releases (0.188.0 on 2026-12-25 [R12]), so a version range gives no compatibility promise; updates go through the dependency bot and the acceptance criteria
 - **MUST** load the model with `GLTFLoader` and control the camera with `OrbitControls`, configuring its angle and distance limits to implement the clamps of §C, rather than re-implementing either
-- **MUST** implement wall lowering with clipping planes on the wall's materials (§C) [R12]
+- **MUST** implement wall lowering with clipping planes on the wall's materials (§C) [R12], and the split of walls transparent as two draws of the same geometry — an opaque one clipped above the base height and a translucent one clipped below it, without depth writes; this doubles the draw calls of the walls while the mode is active and counts against the budget of §I
 - **MUST** position markers and labels with `CSS2DRenderer` or an equivalent projection of the anchor to screen coordinates — the DOM element is the marker; the scene holds only its anchor
 - **MUST** implement the on-demand rendering of §F by calling the renderer when something changed, and **MUST NOT** install a permanent animation loop
 - **MUST** implement the lost-context recovery of §H on the canvas's `webglcontextlost` and `webglcontextrestored` events
@@ -363,7 +365,7 @@ The keys below are normative. A key not listed here is rejected in `setConfig`. 
 | Key | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `floor` | node name | top floor | Selected floor |
-| `walls` | `up` \| `cutaway` \| `down` | `cutaway` | Wall mode |
+| `walls` | `up` \| `cutaway` \| `half` \| `transparent` \| `down` | `cutaway` | Wall mode |
 | `azimuth`, `elevation` | number (degrees) | `45`, `50` | Direction the camera looks from |
 | `distance` | number (metres) | fits the model | Distance from the target |
 | `target` | `[x, y, z]` (metres, `home` frame) | model centre | Point the camera orbits |
@@ -445,7 +447,7 @@ These criteria roll several requirements together; every requirement above stays
 - [ ] A plant or bed node with `entity_id` yields an implicit placement in the `plants` layer (§D, §M)
 - [ ] The camera orbits, zooms, and pans within clamps, and rotates in quarter-turn steps (§C)
 - [ ] Floor switching hides the storeys above the selected floor together with their placements (§C, §D)
-- [ ] The three wall modes exist, the cutaway follows the camera, and walls are lowered by clipping with their doors and windows undistorted (§C)
+- [ ] The five wall modes exist, the cutaway follows the camera, walls half lowers every wall of the selected floor to half the floor's height with placements above the cut still visible, walls transparent shows every wall opaque up to 0.50 m and translucent above without hiding or blocking placements, and walls are lowered by clipping with their doors and windows undistorted (§C)
 - [ ] Camera presets, the computed overview, and "reset view" work as configured (§C)
 - [ ] A placement can be anchored at an arbitrary point in space — on a surface or in mid-air — with no grid or slot restriction (§D)
 - [ ] A placement keeps its physical location after the camera moves and after a re-export with unchanged node names and node frames (§D)
