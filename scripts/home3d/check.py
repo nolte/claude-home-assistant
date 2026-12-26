@@ -94,6 +94,17 @@ def _flat(value):
     return not isinstance(value, list)
 
 
+def _plain(value, limit=300):
+    """Text taken from the checked file, as one printable line of bounded length.
+
+    Names and messages from a model are data. Left as they are, a line break in a node name
+    would put headings and paragraphs of the file's choosing into the report.
+    """
+    text = " ".join("".join(c if c.isprintable() else " " for c in str(value)).split())
+    text = text.replace("`", "'")
+    return text if len(text) <= limit else text[:limit - 1] + "…"
+
+
 def check(path, validator="auto"):
     """Returns a report dict: rules, budget, levels, identifiers, validator, ok."""
     rules = []
@@ -101,11 +112,11 @@ def check(path, validator="auto"):
     def rule(ident, text, ok, detail=""):
         rules.append({"id": ident, "rule": text,
                       "status": "unchecked" if ok is None else ("pass" if ok else "fail"),
-                      "detail": detail})
+                      "detail": _plain(detail)})
         return ok
 
     def names(indices):
-        return ", ".join(nodes[i].get("name", f"#{i}") for i in indices[:6]) + (
+        return ", ".join(_plain(nodes[i].get("name", f"#{i}"), 60) for i in indices[:6]) + (
             " …" if len(indices) > 6 else "")
 
     doc, size, problem = read_glb(path)
@@ -172,12 +183,12 @@ def check(path, validator="auto"):
     bad_names += [str(m.get("name")) for m in doc.get("meshes", [])
                   if not isinstance(m.get("name"), str) or not NAME_RE.match(m["name"])]
     rule("D-pattern", "Every node and mesh name matches ^[a-z][a-z0-9_]*$ (D)",
-         not bad_names, ", ".join(bad_names[:6]))
+         not bad_names, ", ".join(_plain(n, 60) for n in bad_names[:6]))
     pool = [x.get("name") for group in ("nodes", "meshes", "cameras", "scenes")
             for x in doc.get(group, []) if x.get("name") is not None]
     twice = sorted({n for n in pool if pool.count(n) > 1})
     rule("D-unique", "Names are unique across nodes, meshes, cameras, and scenes (D)",
-         not twice, ", ".join(twice[:6]))
+         not twice, ", ".join(_plain(n, 60) for n in twice[:6]))
 
     wrong = []
     for i in role:
@@ -310,14 +321,19 @@ def run_validator(path):
     if not node:
         return {"ran": False, "reason": "Node.js is not installed"}
     try:
+        # Node.js resolves a bare module name from the working directory upwards. Checking a
+        # file inside someone else's folder must not run that folder's node_modules, so the
+        # lookup starts at this package; NODE_PATH and the global folders still apply.
         out = subprocess.run([node, "-e", _NODE_SCRIPT, os.path.abspath(path)], capture_output=True,
-                             text=True, timeout=120, check=False)
+                             text=True, timeout=120, check=False,
+                             cwd=os.path.dirname(os.path.abspath(__file__)))
         result = json.loads(out.stdout.strip().splitlines()[-1])
     except (OSError, ValueError, IndexError, subprocess.TimeoutExpired) as exc:
         return {"ran": False, "reason": f"the validator could not be started ({exc})"}
     if result.get("missing"):
         return {"ran": False, "reason": "the npm package 'gltf-validator' is not installed "
-                "where Node.js finds it (npm install gltf-validator, or set NODE_PATH)"}
+                "where this checker looks for it (set NODE_PATH to the node_modules folder "
+                "that holds it; a node_modules folder in the current directory is not used)"}
     if "failed" in result:
         return {"ran": False, "reason": "the validator failed: " + result["failed"]}
     return dict(result, ran=True)
@@ -325,13 +341,13 @@ def run_validator(path):
 
 def render(report):
     """The report as Markdown."""
-    lines = [f"# Check report: {report['file']}", ""]
+    lines = [f"# Check report: {_plain(report['file'], 120)}", ""]
     counts = {s: sum(1 for r in report["rules"] if r["status"] == s)
               for s in ("pass", "fail", "unchecked")}
     lines += [f"Result: **{'no checked rule failed' if report['ok'] else 'FAILED'}** — "
               f"{counts['pass']} passed, {counts['fail']} failed, {counts['unchecked']} unchecked.", ""]
     if "budget" in report:
-        lines += [f"Conformance: claimed `{report['claimed']}`, checked rules support `{report['met']}`.",
+        lines += [f"Conformance: claimed `{_plain(report['claimed'], 40)}`, checked rules support `{report['met']}`.",
                   f"Identifiers in the file: {report['identifiers']}"
                   + (" — the file reveals which entities exist and where; do not share it."
                      if report["identifiers"] else " — safe to share between installations."), ""]
@@ -350,9 +366,9 @@ def render(report):
         v = report["validator"]
         lines += ["## Khronos glTF Validator", ""]
         if v["ran"]:
-            lines.append(f"Ran (version {v.get('version')}): {v['errors']} error(s), "
+            lines.append(f"Ran (version {_plain(v.get('version'), 40)}): {v['errors']} error(s), "
                          f"{v['warnings']} warning(s), {v['infos']} info(s).")
-            lines += [f"- {m}" for m in v.get("messages", [])]
+            lines += [f"- {_plain(m)}" for m in v.get("messages", [])]
         else:
             lines.append(f"**Not run** — {v['reason']}. This is not a pass.")
         lines.append("")

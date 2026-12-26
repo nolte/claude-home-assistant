@@ -95,6 +95,7 @@ The description format is owned by `ha/lovelace-3d-home-description`; this spec 
 - **MUST** run the Khronos glTF Validator [R2] when it is available on the machine and include its result; when it is not, the report says the validator was **not run** — never that the file passed it
 - **MUST** exit with a failure status when a checked rule fails, so the skill and a CI job can rely on it
 - **MUST** work on any `.glb`, not only on generated ones, so a hand-modelled file can be checked with the same tool
+- **MUST** treat the checked file as untrusted: a name or message taken from it enters the report as one printable line of bounded length, so the file cannot put headings or paragraphs of its own into the report, and the validator is **never** loaded from the working directory, so checking a file inside a foreign folder does not run that folder's code
 - **MUST** be run by the skill on every generated file; a file whose check failed is not handed over as conforming, and the report always accompanies the file
 
 ### F. Handover
@@ -149,6 +150,7 @@ These criteria roll several requirements together; every requirement above stays
 - [ ] Generated files conform to the model spec at the level they claim: walls split per segment with openings assembled from boxes, complete `motion` objects, one slab per room, plants and beds from the catalogue, no images (§D)
 - [ ] The six budget quantities are reported for every file (§D)
 - [ ] The checker reports each rule as passed, failed, or unchecked, exits with failure on a failed rule, and works on files it did not generate (§E)
+- [ ] Text from a checked file reaches the report only as one bounded line, and the validator is not loaded from the working directory (§E)
 - [ ] The Khronos validator's result is included when it ran and reported as not run when it did not (§E)
 - [ ] No file with a failed check is handed over as conforming (§E)
 - [ ] The handover names files, levels, unchecked rules, assumed dimensions, the `/local/` warning where it applies, and whether a card is available (§F)

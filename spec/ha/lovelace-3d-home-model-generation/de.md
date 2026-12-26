@@ -95,6 +95,7 @@ Das Beschreibungsformat gehört `ha/lovelace-3d-home-description`; diese Spec sa
 - **MUSS [MUST]** den Khronos-glTF-Validator [R2] ausführen, wenn er auf der Maschine verfügbar ist, und sein Ergebnis aufnehmen; ist er es nicht, sagt der Bericht, dass der Validator **nicht ausgeführt** wurde — nie, dass die Datei ihn bestanden hat
 - **MUSS [MUST]** mit einem Fehlerstatus enden, wenn eine geprüfte Regel nicht bestanden ist, sodass der Skill und ein CI-Job sich darauf verlassen können
 - **MUSS [MUST]** auf jedem `.glb` arbeiten, nicht nur auf erzeugten, sodass eine handmodellierte Datei mit demselben Werkzeug geprüft werden kann
+- **MUSS [MUST]** die geprüfte Datei als nicht vertrauenswürdig behandeln: Ein aus ihr übernommener Name oder eine Meldung gelangt als eine druckbare Zeile begrenzter Länge in den Bericht, sodass die Datei keine eigenen Überschriften oder Absätze in den Bericht setzen kann, und der Validator wird **nie** aus dem Arbeitsverzeichnis geladen, sodass das Prüfen einer Datei in einem fremden Ordner nicht dessen Code ausführt
 - **MUSS [MUST]** vom Skill auf jeder erzeugten Datei ausgeführt werden; eine Datei, deren Prüfung fehlschlug, wird nicht als konform übergeben, und der Bericht begleitet die Datei immer
 
 ### F. Übergabe
@@ -149,6 +150,7 @@ Diese Kriterien fassen mehrere Anforderungen zusammen; jede Anforderung oben ble
 - [ ] Erzeugte Dateien erfüllen die Modell-Spec auf der Stufe, die sie beanspruchen: Wände pro Segment geteilt mit aus Quadern zusammengesetzten Öffnungen, vollständige `motion`-Objekte, ein Slab pro Raum, Pflanzen und Beete aus dem Katalog, keine Bilder (§D)
 - [ ] Die sechs Budget-Größen werden für jede Datei berichtet (§D)
 - [ ] Der Prüfer berichtet jede Regel als bestanden, nicht bestanden oder ungeprüft, endet bei einer nicht bestandenen Regel mit Fehler und arbeitet auf Dateien, die er nicht erzeugt hat (§E)
+- [ ] Text aus einer geprüften Datei erreicht den Bericht nur als eine begrenzte Zeile, und der Validator wird nicht aus dem Arbeitsverzeichnis geladen (§E)
 - [ ] Das Ergebnis des Khronos-Validators ist enthalten, wenn er lief, und als nicht ausgeführt gemeldet, wenn nicht (§E)
 - [ ] Keine Datei mit fehlgeschlagener Prüfung wird als konform übergeben (§E)
 - [ ] Die Übergabe nennt Dateien, Stufen, ungeprüfte Regeln, angenommene Maße, die `/local/`-Warnung, wo sie gilt, und ob eine Card verfügbar ist (§F)

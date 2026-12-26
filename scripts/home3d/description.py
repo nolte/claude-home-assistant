@@ -485,10 +485,15 @@ class Model:
         centre = g.add(e["p"], g.mul(e["d"], t))
         name = seg["wall"]
         if name is None:  # the wall belongs to the room on the other side
+            # Two rooms can share several walls, so the candidate must be the one whose band
+            # the point lies in: parallel to the edge, and no further across than its thickness.
             for cand in self.derived.values():
-                if cand["owner"] == seg["other"] and cand["other"] == o["room"]:
-                    x = g.dot(g.sub(centre, cand["origin"]), cand["dir"])
-                    if -g.EPS <= x <= cand["len"] + g.EPS:
+                if (cand["owner"] == seg["other"] and cand["other"] == o["room"]
+                        and abs(g.cross(cand["dir"], e["d"])) < 1e-6):
+                    rel = g.sub(centre, cand["origin"])
+                    x, z = g.dot(rel, cand["dir"]), g.dot(rel, g.left(cand["dir"]))
+                    if (-g.EPS <= x <= cand["len"] + g.EPS
+                            and cand["z0"] - g.EPS <= z <= cand["z1"] + g.EPS):
                         name = cand["key"]
                         break
         name = self.replaced.get(name, name)
